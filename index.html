@@ -1,132 +1,609 @@
 <!DOCTYPE html>
-<html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>System av system (SoS)</title>
+<meta name="description" content="System av system (SoS): forskning, publikationer och resultat från FFI-projekten MAUS och ORM. Pontus Svenson, RISE.">
+<style>
+  :root { --accent: #1f4e79; --muted: #555; --line: #d9dee3; --bg-soft: #f4f6f8; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+         line-height: 1.55; color: #1d1d1d; background: #fff; }
+  header.topp, main, footer.botten { max-width: 60rem; margin: 0 auto; padding: 0 1.25rem; }
+  header.topp { padding-top: 1.5rem; }
+  header.topp h1 { margin: 0 0 .25rem; font-size: 1.9rem; color: var(--accent); }
+  header.topp p { margin: 0 0 1rem; color: var(--muted); }
+  nav.flikar ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem;
+                  border-bottom: 2px solid var(--accent); }
+  nav.flikar a { display: block; padding: .55rem 1rem; text-decoration: none; color: var(--accent);
+                 border: 1px solid transparent; border-bottom: none; border-radius: .4rem .4rem 0 0; }
+  nav.flikar a:hover { background: var(--bg-soft); }
+  nav.flikar a:focus-visible, a:focus-visible { outline: 2px solid #d97706; outline-offset: 2px; }
+  /* Med JavaScript: bara den aktiva fliken visas */
+  .js nav.flikar a[aria-selected="true"] { background: var(--accent); color: #fff; font-weight: 600; }
+  .js .flik[hidden] { display: none; }
+  /* Utan JavaScript: alla avsnitt visas under varandra, menyn blir länkar till avsnitten */
+  html:not(.js) nav.flikar a { background: var(--bg-soft); }
+  html:not(.js) .flik { padding-top: 1rem; border-bottom: 1px solid var(--line); }
+  main { padding-top: 1.25rem; padding-bottom: 2rem; }
+  h2 { color: var(--accent); margin-top: .5rem; }
+  h3 { margin-top: 1.6rem; }
+  a { color: #0b5394; }
+  .tagg { display: inline-block; font-size: .78rem; padding: 0 .45rem; border-radius: .3rem; margin-left: .35rem;
+          background: #e8eef5; color: #1f4e79; vertical-align: baseline; white-space: nowrap; }
+  .tagg.rapport { background: #fdf0dc; color: #7a4b00; }
+  .tagg.preprint { background: #e9f5e9; color: #1e5b1e; }
+  .tagg.ovrigt { background: #eee; color: #444; }
+  ol.publikationer { padding-left: 1.6rem; }
+  ol.publikationer li { margin-bottom: .6rem; }
+  .titel { font-style: italic; }
+  .pdf-dropbox { margin-left: .35rem; font-size: .9rem; }
+  .pdf-dropbox::before { content: "["; } .pdf-dropbox::after { content: "]"; }
+  nav.arsnav { font-size: .92rem; margin: .5rem 0 1rem; }
+  nav.arsnav a { margin-right: .55rem; }
+  .ar { scroll-margin-top: 1rem; }
+  .js .flik:focus { outline: none; }
+  footer.botten { border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; padding-top: .75rem; padding-bottom: 1.5rem; }
+  @media (max-width: 36rem) {
+    header.topp h1 { font-size: 1.5rem; }
+    nav.flikar a { padding: .5rem .7rem; }
+  }
+</style>
+</head>
 <body>
 
-<title> System av system för mobilitet</title>
-
-<h1>System av system (SoS) för mobilitet</h1>
-
-<p>
-Denna webbsida samlar resultat från FFI-projektet <a href="https://www.vinnova.se/p/monster-for-arkitektur-och-affarsmodeller-for-urban-mobilitet-system-av-system-maus/">Maus -- Mönster för
-   arkitektur och affärsmodeller för urban mobilitet-system av system</a> och syskonprojektet <a href="https://www.vinnova.se/p/orm-det-offentligas-roll-i-mobilitets-sos/">Orm -- det offentligas roll i mobilitets-SoS</a>.
-</p>
-
-<p>
-Projekten har resulterat i två offentliga rapporter och ett stort antal
-vetenskapliga publikationer. Dessutom har två filmer tagits fram, en som
-visar en visionär bild av hur system av system-lösningar för framtidens mobilitet
-kan se ut och en som ger en introduktion till den handbok över mobilitets-system
-av system som Maus tagit fram.
-</p>
-
-<h2>Vad är ett system av system?</h2>
-<p>
-  Ett system av system (SoS) är en uppsättning självständiga system (CS – Constituent Systems) som
-  interagerar för att skapa förmågor som inget av de ingående systemen kan åstadkomma
-  på egen hand. Ett CS kan samtidigt ingå i flera SoS. Självständigheten hos de
-  ingående systemen är en viktig och central ingrediens i ett SoS.
-</p>
-
-<p>
-    En viktig fråga när man studerar och designar SoS är vilka CSen egentligen är.
-  Är det fordonen som utför transporter eller transportföretagen som äger olika
-  transportmedel som bör vara CS i ett mobilitets-SoS? För mobilitets-SoS är det
-  oftast fordonen som bör betraktas som CS, men detta kan variera beroende på
-  vilka aspekter av SoSet som studeras. Förutom fordonen kommer ett mobilitets-SoS
-  också att behöva ha stödtjänster av olika slag, som reseplanerare och
-  betalningsförmedlare. Sådana stödtjänster kallas för mediatorer.
-</p>
-
-<p>
-    Följande typer av SoS var i fokus för MAUS och ORM:
-<ul><li>Ett öppet SoS är ett SoS till vilket nya aktörer kan ansluta sina CS, medan ett stängt SoS består av de CS som ingick vid start;</li>
-<li>	Ett co-opetitive SoS är ett SoS vars CS samtidigt både samarbetar och konkurrerar.</li>
-</ul>
-</p>
-<p>
-Framtidens mobilitets-SoS behöver vara öppna och co-opetitive för att möjliggöra
-kombinerad mobilitet (MaaS) på riktigt. Om konkurrens mellan CS inte tillåts så
-kommer nya aktörer att välja att konkurrera med SoSet istället för att bli en
-del av det. Om en ny aktör utvecklar mycket bättre fordon eller bättre sätt att
-hitta transportlösningar åt användarna måste den aktören ha möjlighet att ingå
-i SoSet och ta marknadsandelar från andra aktörer. På detta sätt sporras aktörerna
-till ständig förbättring – jämför med den hälsosamma sparringen i idrott.
-</p>
-<p>
-Denna konkurrens betyder inte att ett mobilitets-SoS kan vara helt
-marknadsstyrt – i vissa fall måste aktörer gå in och stödja SoSet
-så att de eftersökta fördelarna med det uppnås. En offentlig aktör som vill uppnå
-tillgänglig mobilitet för alla invånare kan till exempel behöva stödja SoSet
-med pengar så att tillräckligt många fordon avsätts för transporter i glesbygd.
-SoSet kan sedan använda dessa pengar för att säkerställa att rätt effekter uppnås.
-Genom att stödja SoSet i stället för en direktupphandlad transportlösning
-tillhandahållen av ett utvalt företag kan fördelarna med konkurrens fortfarande uppnås.
-</p>
-
-<h2>Projektresultat</h2>
-
-<p> Rapporter:
-  <ul>
-    <li> Mot framtidens transportlösningar — med hjälp av system-av system (<a href="https://www.dropbox.com/s/tgbauypgyfst0pc/MotFramtidensTransport_SoSv1.pdf?dl=0">version 1 av handboken</a>) </li>
-    <li> ORM -  Det offentligas roll i mobilitets-SoS <a href="https://www.dropbox.com/s/0bybith7z9d9u78/Orm_final.pdf?dl=0"> slutrapport</a>
-     </li>
-  </ul>
-</p>
-
-<p>
-  Videofilmer:
-  <ul>
-    <li> System av system handbok -- en introduktion till system av system för mobilitet <a href="https://www.youtube.com/watch?v=gqX1n5BKBgo">(introducerande genomgång om SoS)</a>
-    </li>
-    <li> Visionsfilm av hur en mobilitets-lösnngar baserad på system av system för en storstadsnära landsbygd kan se ut (<a href="https://www.youtube.com/watch?v=wP3QPBFRdj0"> svensk film</a>, <a href="https://www.youtube.com/watch?v=e-DdHS5o6yk">engelsk film</a>)</li>
-  </ul>
-</p>
-
-<p> Vetenskapliga publikationer publicerade under projekttiden:
-  <ul>
-
-  <li>  <a href ="https://doi.org/10.1109/SoSE50414.2020.9130539 ">Svenson, P., & Axelsson, J. (2020). Situation Awareness and Decision Making for Constituent Systems.</a>
-    In SOSE 2020 - IEEE 15th International Conference of System of Systems Engineering, Proceedings (pp. 361–366).
-    Institute of Electrical and Electronics Engineers Inc.  </li>
-  <li>  <a href="https://doi.org/10.1109/SOSE52739.2021.9497474 ">Svenson, P., & Axelsson, J. (2021). Should i Stay or Should i Go? How Constituent Systems Decide to Join or
-    Leave Constellations in Collaborative SoS.</a> In 2021 16th International System of Systems Engineering Conference,
-    SoSE 2021 (pp. 179–184). Institute of Electrical and Electronics Engineers Inc.  </li>
-  <li>  <a href="https://doi.org/10.1109/SOSE52739.2021.9497488 ">Svenson, P., Reichenberg, F., & Axelsson, J. (2021). A design method for collaborative systems of systems
-    applied to Metropolitan Multi-Mode Transport System. </a> In 2021 16th International System of Systems Engineering
-    Conference, SoSE 2021 (pp. 13–18). Institute of Electrical and Electronics Engineers Inc.  </li>
-  <li>  <a href="https://doi.org/10.1109/SOSE52739.2021.9497485">Svenson, P., Eriksson, K., & Janhall, S. (2021). Resilience in systems of systems: Electrified transport systems. </a>
-    In 2021 16th International System of Systems Engineering Conference, SoSE 2021 (pp. 162–167).
-    Institute of Electrical and Electronics Engineers Inc.   </li>
-  <li>  <a href="https://dl.acm.org/doi/abs/10.1109/SOSE55472.2022.9812681">J. Axelsson, "Systems-of-Systems Design Patterns: A Systematic Literature Review and Synthesis," </a>
-    2022 17th Annual System of Systems Engineering Conference (SOSE), 2022, pp. 171-176  </li>
-  <li>  <a href="https://dl.acm.org/doi/abs/10.1109/SOSE55472.2022.9812663">P. Svenson, T. Olsson and J. Axelsson, "Constituent Systems Quality Requirements Engineering in
-    Co-opetitive Systems of Systems," </a> 2022 17th Annual System of Systems Engineering Conference (SOSE),
-    2022, pp. 347-352,   </li>
-  <li>  <a href="https://dl.acm.org/doi/abs/10.1109/SOSE55472.2022.9812675">P. Svenson and J. Axelsson, "Initiation and Formation of Constellations in Systems of Systems," </a>
-    2022 17th Annual System of Systems Engineering Conference (SOSE), 2022, pp. 340-345  </li>
-  <li>  <a href="https://dl.acm.org/doi/abs/10.1109/SOSE55472.2022.9812682">J. Axelsson and P. Svenson, "On the Concepts of Capability and Constituent System Independence in
-    Systems-of-Systems," </a> 2022 17th Annual System of Systems Engineering Conference (SOSE), 2022, pp. 247-252,  </li>
-  <li>  <a href="https://doi.org/10.1002/iis2.12982">J. Axelsson, What Systems Engineers Should Know About Emergence. </a> INCOSE International
-    Symposium 2022,    </li>
-
+<header class="topp">
+  <h1>System av system (SoS)</h1>
+  <p>Forskning om system av system – teori, design och tillämpningar inom bland annat mobilitet, energi, krishantering, maritim säkerhet och gruvdrift.</p>
+  <nav class="flikar" aria-label="Huvudmeny">
+    <ul>
+      <li><a href="#publications" id="flik-publikationer">Publications</a></li>
+      <li><a href="#om-sos" id="flik-om-sos">Om system av system</a></li>
+      <li><a href="#maus-orm" id="flik-maus-orm">MAUS/ORM</a></li>
+      <li><a href="#contact" id="flik-kontakt">Contact</a></li>
     </ul>
-Ytterligare några vetenskapliga publikationer skrivs eller granskas för närvarande och kommer att läggas till här senare.
+  </nav>
+</header>
+
+<main>
+
+<!-- ===================== FLIK: PUBLIKATIONER ===================== -->
+<section class="flik" id="publikationer" lang="en" aria-labelledby="rubrik-publikationer">
+  <span id="publications" class="alias" aria-hidden="true"></span>
+  <h2 id="rubrik-publikationer">Publications</h2>
+  <p>Publications by Pontus Svenson and co-authors, listed year by year with the most recent year first. Reports are marked <span class="tagg rapport" lang="en">Report</span>.</p>
+<!-- PUBLIKATIONER START -->
+<nav class="arsnav" aria-label="Jump to year">
+  <a href="#ar-2026">2026</a>
+  <a href="#ar-2025">2025</a>
+  <a href="#ar-2024">2024</a>
+  <a href="#ar-2023">2023</a>
+  <a href="#ar-2022">2022</a>
+  <a href="#ar-2021">2021</a>
+  <a href="#ar-2020">2020</a>
+  <a href="#ar-2019">2019</a>
+  <a href="#ar-2014">2014</a>
+  <a href="#ar-2013">2013</a>
+  <a href="#ar-2012">2012</a>
+  <a href="#ar-2011">2011</a>
+  <a href="#ar-2010">2010</a>
+  <a href="#ar-2009">2009</a>
+  <a href="#ar-2008">2008</a>
+  <a href="#ar-2007">2007</a>
+  <a href="#ar-2006">2006</a>
+  <a href="#ar-2005">2005</a>
+  <a href="#ar-2004">2004</a>
+  <a href="#ar-2003">2003</a>
+  <a href="#ar-2002">2002</a>
+  <a href="#ar-2001">2001</a>
+  <a href="#ar-2000">2000</a>
+  <a href="#ar-1999">1999</a>
+  <a href="#ar-1996">1996</a>
+  <a href="#ar-utan-ar">No year</a>
+</nav>
+<h3 class="ar" id="ar-2026">2026</h3>
+<ol class="publikationer">
+    <li id="pub-labib2026fuzzy" data-key="labib2026fuzzy" data-dropbox-url="">Ashraf Labib, Aristeidis Karalis, Asrul Ismail, Dylan F. Jones, Kevin O. Willis, Dave Morris, Isto Mattila and Pontus Svenson, <a href="https://doi.org/10.3390/app16199846"><span class="titel">A Dynamic Fuzzy-Multi-Criteria Decision-Making Risk Assessment Service for Enhancing Resilience in Arctic Maritime Transportation Systems</span></a>. Applied Sciences 16(19), 9846.  <a class="pdf-dropbox" href="https://doi.org/10.3390/app16199846">DOI</a><!-- DROPBOX labib2026fuzzy: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-rylander2026multibrand" data-key="rylander2026multibrand" data-dropbox-url="https://www.dropbox.com/scl/fo/9t8bcxzyg1kco896pzoxk/ABQq0JFX5OmX_AgDYuSgl2Y?rlkey=xatg633yidi394srlagsi1c0o&amp;preview=2026/rylander2026multibrand.pdf">David Rylander, Jakob Axelsson and Pontus Svenson, <a href="https://doi.org/10.1109/ISSE70179.2026.11763017"><span class="titel">Multi-Brand Autonomous Haulage Coordination in Mining: A System-of-Systems Architecture for Interoperability</span></a>. 2026 IEEE International Symposium on Systems Engineering (ISSE), pp. 1–8.  <a class="pdf-dropbox" href="https://doi.org/10.1109/ISSE70179.2026.11763017">DOI</a> <a class="pdf-dropbox" href="https://www.dropbox.com/scl/fo/9t8bcxzyg1kco896pzoxk/ABQq0JFX5OmX_AgDYuSgl2Y?rlkey=xatg633yidi394srlagsi1c0o&amp;preview=2026/rylander2026multibrand.pdf">local copy</a></li>
+    <li id="pub-rylander2026interoperability" data-key="rylander2026interoperability" data-dropbox-url="">David Rylander, Jakob Axelsson, Martin Bernin, Oscar Ljungkrantz, Katrin Sjöberg, Pontus Svenson and Peter Wallin, <a href="https://urn.kb.se/resolve?urn=urn:nbn:se:ri:diva-81504"><span class="titel">Interoperability for Autonomous Machines and Vehicles in Mining</span></a>. Final report, Vinnova project 2024-03245, RISE, 2026-03-31. ISBN 978-91-90109-75-5.  <span class="tagg rapport">Report</span><!-- DROPBOX rylander2026interoperability: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-pettersson2026mapping" data-key="pettersson2026mapping" data-dropbox-url="https://www.dropbox.com/scl/fo/9t8bcxzyg1kco896pzoxk/ABQq0JFX5OmX_AgDYuSgl2Y?rlkey=xatg633yidi394srlagsi1c0o&amp;preview=2026/pettersson2026mapping.pdf">Marjorie Nawila Pettersson, Jakob Axelsson, Anna Johansson and Pontus Svenson, <a href="https://doi.org/10.1109/ISSE70179.2026.11762758"><span class="titel">Risk Analysis Methods for Complex Systems and Systems of Systems: A Systematic Mapping Study</span></a>. 2026 IEEE International Symposium on Systems Engineering (ISSE), pp. 1–8.  <a class="pdf-dropbox" href="https://doi.org/10.1109/ISSE70179.2026.11762758">DOI</a> <a class="pdf-dropbox" href="https://www.dropbox.com/scl/fo/9t8bcxzyg1kco896pzoxk/ABQq0JFX5OmX_AgDYuSgl2Y?rlkey=xatg633yidi394srlagsi1c0o&amp;preview=2026/pettersson2026mapping.pdf">local copy</a></li>
+    <li id="pub-svenson2024mobility" data-key="svenson2024mobility" data-dropbox-url="">Pontus Svenson, Jakob Axelsson, Charlotta Glantzberg and Robert Nilsson, <a href="https://doi.org/10.1007/978-3-032-06763-0_41"><span class="titel">Designing Mobility Systems-of-Systems</span></a>. Proceedings of the Transport Research Arena (TRA) Conference 2024, Lecture Notes in Mobility, pp. 282–287.  <a class="pdf-dropbox" href="https://doi.org/10.1007/978-3-032-06763-0_41">DOI</a><!-- DROPBOX svenson2024mobility: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-svenson2026traffic" data-key="svenson2026traffic" data-dropbox-url="https://www.dropbox.com/scl/fo/9t8bcxzyg1kco896pzoxk/ABQq0JFX5OmX_AgDYuSgl2Y?rlkey=xatg633yidi394srlagsi1c0o&amp;preview=2026/svenson2026traffic.pdf">Pontus Svenson, Sara Janhäll and Terese Besker, <a href="https://doi.org/10.1109/ISSE70179.2026.11763045"><span class="titel">Traffic Orchestration as a System of Systems</span></a>. 2026 IEEE International Symposium on Systems Engineering (ISSE), pp. 1–8.  <a class="pdf-dropbox" href="https://doi.org/10.1109/ISSE70179.2026.11763045">DOI</a> <a class="pdf-dropbox" href="https://www.dropbox.com/scl/fo/9t8bcxzyg1kco896pzoxk/ABQq0JFX5OmX_AgDYuSgl2Y?rlkey=xatg633yidi394srlagsi1c0o&amp;preview=2026/svenson2026traffic.pdf">local copy</a></li>
+    <li id="pub-jolak2026sdev" data-key="jolak2026sdev" data-dropbox-url="https://www.dropbox.com/scl/fo/9t8bcxzyg1kco896pzoxk/ABQq0JFX5OmX_AgDYuSgl2Y?rlkey=xatg633yidi394srlagsi1c0o&amp;preview=2026/jolak2026sdev.pdf">Rodi Jolak, Christian Casanova, Efi Papatheocharous, Ellen Scott, Iraklis Symeonidis and Pontus Svenson, <a href="https://doi.org/10.1109/ICSA-C68850.2026.00099"><span class="titel">Expert Perspectives on Designing the Architecture of Software-Defined Electric Vehicles</span></a>. 2026 IEEE 23rd International Conference on Software Architecture Companion (ICSA-C), pp. 549–555 (12th International Workshop on Autonomous Systems and Software Architectures).  <a class="pdf-dropbox" href="https://doi.org/10.1109/ICSA-C68850.2026.00099">DOI</a> <a class="pdf-dropbox" href="https://www.dropbox.com/scl/fo/9t8bcxzyg1kco896pzoxk/ABQq0JFX5OmX_AgDYuSgl2Y?rlkey=xatg633yidi394srlagsi1c0o&amp;preview=2026/jolak2026sdev.pdf">local copy</a></li>
+    <li id="pub-jolak2025sdv" data-key="jolak2025sdv" data-dropbox-url="https://www.dropbox.com/scl/fo/9t8bcxzyg1kco896pzoxk/ABQq0JFX5OmX_AgDYuSgl2Y?rlkey=xatg633yidi394srlagsi1c0o&amp;preview=2026/jolak2025sdv.pdf">Rodi Jolak, Vard Antinyan, Alexander Åström, Darko Durisic, Oliver Kopp, Stefan Kriebel, Daniel Krippner, Mazen Mohamad, Jérôme Pfeiffer, Chris Seiler, Pontus Svenson, Andreas Wortmann and Jan Bosch, <a href="https://doi.org/10.1109/MC.2025.3580508"><span class="titel">Navigating the Future: Essential Considerations for the Engineering of Software-Defined Vehicles</span></a>. Computer 59(1), pp. 74–84.  <a class="pdf-dropbox" href="https://doi.org/10.1109/MC.2025.3580508">DOI</a> <a class="pdf-dropbox" href="https://www.dropbox.com/scl/fo/9t8bcxzyg1kco896pzoxk/ABQq0JFX5OmX_AgDYuSgl2Y?rlkey=xatg633yidi394srlagsi1c0o&amp;preview=2026/jolak2025sdv.pdf">local copy</a></li>
+    <li id="pub-janhall2026urban" data-key="janhall2026urban" data-dropbox-url="https://www.dropbox.com/scl/fo/9t8bcxzyg1kco896pzoxk/ABQq0JFX5OmX_AgDYuSgl2Y?rlkey=xatg633yidi394srlagsi1c0o&amp;preview=2026/janhall2026urban.pdf">Sara Janhäll and Pontus Svenson, <a href="https://doi.org/10.1109/SoSE69681.2026.11622399"><span class="titel">Decisions on Urban Planning as a System of System</span></a>. Proceedings of the 21st Annual System of Systems Engineering Conference (SoSE 2026), pp. 1–8.  <a class="pdf-dropbox" href="https://doi.org/10.1109/SoSE69681.2026.11622399">DOI</a> <a class="pdf-dropbox" href="https://www.dropbox.com/scl/fo/9t8bcxzyg1kco896pzoxk/ABQq0JFX5OmX_AgDYuSgl2Y?rlkey=xatg633yidi394srlagsi1c0o&amp;preview=2026/janhall2026urban.pdf">local copy</a></li>
+    <li id="pub-besker2026coopetition" data-key="besker2026coopetition" data-dropbox-url="https://www.dropbox.com/scl/fo/9t8bcxzyg1kco896pzoxk/ABQq0JFX5OmX_AgDYuSgl2Y?rlkey=xatg633yidi394srlagsi1c0o&amp;preview=2026/besker2026coopetition.pdf">Terese Besker, Sara Janhäll and Pontus Svenson, <a href="https://doi.org/10.1109/SoSE69681.2026.11622409"><span class="titel">Exploring Aspects of Co-Opetition in System of Systems</span></a>. Proceedings of the 21st Annual System of Systems Engineering Conference (SoSE 2026), pp. 1–8.  <a class="pdf-dropbox" href="https://doi.org/10.1109/SoSE69681.2026.11622409">DOI</a> <a class="pdf-dropbox" href="https://www.dropbox.com/scl/fo/9t8bcxzyg1kco896pzoxk/ABQq0JFX5OmX_AgDYuSgl2Y?rlkey=xatg633yidi394srlagsi1c0o&amp;preview=2026/besker2026coopetition.pdf">local copy</a></li>
+</ol>
+<h3 class="ar" id="ar-2025">2025</h3>
+<ol class="publikationer">
+    <li id="pub-ostman2025anomalies" data-key="ostman2025anomalies" data-dropbox-url="">Alexandra Östman, Ulrik Franke and Pontus Svenson, <a href="https://urn.kb.se/resolve?urn=urn:nbn:se:fhs:diva-14184"><span class="titel">Explaining Anomalies at Sea: An Exploratory Study on Textual Explanations and Human Performance in Maritime Surveillance</span></a>. 30th International Command and Control Research and Technology Symposium (ICCRTS). <!-- DROPBOX ostman2025anomalies: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-labib2025riskindex" data-key="labib2025riskindex" data-dropbox-url="">Ashraf Labib, Aristeidis Karalis, Kevin Willis, Asrul Ismail, Dylan Jones, Dave Morris, Isto Mattila and Pontus Svenson, <a href="https://ssrn.com/abstract=5011200"><span class="titel">Design and Development of an Arctic Maritime Safety Risk Index</span></a>. SSRN preprint 5011200.  <span class="tagg preprint">Preprint</span><!-- DROPBOX labib2025riskindex: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-pettersson2025stamp" data-key="pettersson2025stamp" data-dropbox-url="">Marjorie Nawila Pettersson, Jakob Axelsson, Anna Johansson and Pontus Svenson, <a href="https://doi.org/10.59297/c0n7rh46"><span class="titel">Strengths and Limitations of Existing STAMP Tools for Analyzing System of Systems Risks</span></a>. Proceedings of the 22nd International ISCRAM Conference.  <a class="pdf-dropbox" href="https://doi.org/10.59297/c0n7rh46">DOI</a><!-- DROPBOX pettersson2025stamp: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-janhall2025ped" data-key="janhall2025ped" data-dropbox-url="https://www.dropbox.com/scl/fo/9t8bcxzyg1kco896pzoxk/ABQq0JFX5OmX_AgDYuSgl2Y?rlkey=xatg633yidi394srlagsi1c0o&amp;preview=2025/janhall2025ped.pdf">Sara Janhäll, Pontus Svenson and Birgitta Raaholt, <a href="https://doi.org/10.1109/SoSE66311.2025.11083867"><span class="titel">A Systems of Systems View of Positive Energy Districts (PEDs)</span></a>. Proceedings of the 20th Annual System of Systems Engineering Conference (SoSE 2025), pp. 1–6.  <a class="pdf-dropbox" href="https://doi.org/10.1109/SoSE66311.2025.11083867">DOI</a> <a class="pdf-dropbox" href="https://www.dropbox.com/scl/fo/9t8bcxzyg1kco896pzoxk/ABQq0JFX5OmX_AgDYuSgl2Y?rlkey=xatg633yidi394srlagsi1c0o&amp;preview=2025/janhall2025ped.pdf">local copy</a></li>
+    <li id="pub-carnohan2025systematic" data-key="carnohan2025systematic" data-dropbox-url="">Shane A. Carnohan, Tatjana Apanasevic, Pontus Svenson and Rickard Fornell, <a href="https://doi.org/10.3390/land14050919"><span class="titel">Systems Thinking and Learning Outcomes Fostering Rural–Urban Synergies: A Systematic Review</span></a>. Land 14(5), 919.  <a class="pdf-dropbox" href="https://doi.org/10.3390/land14050919">DOI</a><!-- DROPBOX carnohan2025systematic: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+</ol>
+<h3 class="ar" id="ar-2024">2024</h3>
+<ol class="publikationer">
+    <li id="pub-soderberg2024resiliens" data-key="soderberg2024resiliens" data-dropbox-url="">Kristina Söderberg and Pontus Svenson, <a href="https://urn.kb.se/resolve?urn=urn:nbn:se:ri:diva-76272"><span class="titel">Digital resiliens inom transportsektorn: En rapport om sektorns digitala systems resiliens och deras roll i och för samhället</span></a>. RISE Research Institutes of Sweden, RISE Rapport 2024:89.  <span class="tagg rapport">Report</span><!-- DROPBOX soderberg2024resiliens: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-pettersson2024covid" data-key="pettersson2024covid" data-dropbox-url="https://www.dropbox.com/scl/fo/9t8bcxzyg1kco896pzoxk/ABQq0JFX5OmX_AgDYuSgl2Y?rlkey=xatg633yidi394srlagsi1c0o&amp;preview=2024/pettersson2024covid.pdf">Marjorie Nawila Pettersson, Jakob Axelsson, Anna Johansson and Pontus Svenson, <a href="https://doi.org/10.1109/SysCon61195.2024.10553576"><span class="titel">Risk Analysis for System of Systems Management: The Swedish Covid-19 Management Case</span></a>. 2024 IEEE International Systems Conference (SysCon), pp. 1–8.  <a class="pdf-dropbox" href="https://doi.org/10.1109/SysCon61195.2024.10553576">DOI</a> <a class="pdf-dropbox" href="https://www.dropbox.com/scl/fo/9t8bcxzyg1kco896pzoxk/ABQq0JFX5OmX_AgDYuSgl2Y?rlkey=xatg633yidi394srlagsi1c0o&amp;preview=2024/pettersson2024covid.pdf">local copy</a></li>
+    <li id="pub-pettersson2024governance" data-key="pettersson2024governance" data-dropbox-url="">Marjorie Nawila Pettersson, Jakob Axelsson, Anna Johansson and Pontus Svenson, <a href="https://doi.org/10.1109/SOSE62659.2024.10620940"><span class="titel">Systems of Systems Management and Governance from a Risk-Handling Perspective</span></a>. Proceedings of the 19th Annual System of Systems Engineering Conference (SoSE 2024), pp. 18–23.  <a class="pdf-dropbox" href="https://doi.org/10.1109/SOSE62659.2024.10620940">DOI</a><!-- DROPBOX pettersson2024governance: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-anttila2024gender" data-key="anttila2024gender" data-dropbox-url="https://www.dropbox.com/scl/fo/9t8bcxzyg1kco896pzoxk/ABQq0JFX5OmX_AgDYuSgl2Y?rlkey=xatg633yidi394srlagsi1c0o&amp;preview=2024/anttila2024gender.pdf">Matilda Anttila, Terese Besker and Pontus Svenson, <a href="https://doi.org/10.1109/SOSE62659.2024.10620938"><span class="titel">Gender Aspects of Shared Mobility Services from a System of Systems Perspective</span></a>. Proceedings of the 19th Annual System of Systems Engineering Conference (SoSE 2024), pp. 30–35.  <a class="pdf-dropbox" href="https://doi.org/10.1109/SOSE62659.2024.10620938">DOI</a> <a class="pdf-dropbox" href="https://www.dropbox.com/scl/fo/9t8bcxzyg1kco896pzoxk/ABQq0JFX5OmX_AgDYuSgl2Y?rlkey=xatg633yidi394srlagsi1c0o&amp;preview=2024/anttila2024gender.pdf">local copy</a></li>
+    <li id="pub-svenson2024aiarc" data-key="svenson2024aiarc" data-dropbox-url="https://www.dropbox.com/scl/fo/9t8bcxzyg1kco896pzoxk/ABQq0JFX5OmX_AgDYuSgl2Y?rlkey=xatg633yidi394srlagsi1c0o&amp;preview=2024/svenson2024aiarc.pdf">Pontus Svenson, Anders Holst, Anders Wallberg, Paavo Nevalainen, Farshad Farahnakian, Alfonso Álamo, Vincenzo Germinara, Daniel Schweizer, Matthis Leicht, Mathias Anneken, Adrian H. Hoppe, Aristeidis Karalis, Ashraf Labib, Maria Eugenia Beltrán, Liss Hernández, Petteri Partanen and Minna Markkanen, <a href="https://doi.org/10.23919/FUSION59988.2024.10706447"><span class="titel">AI-ARC Baltic Demo: Detecting Illegal Activities at Sea</span></a>. Proceedings of the 27th International Conference on Information Fusion (FUSION 2024), pp. 1–8.  <a class="pdf-dropbox" href="https://doi.org/10.23919/FUSION59988.2024.10706447">DOI</a> <a class="pdf-dropbox" href="https://www.dropbox.com/scl/fo/9t8bcxzyg1kco896pzoxk/ABQq0JFX5OmX_AgDYuSgl2Y?rlkey=xatg633yidi394srlagsi1c0o&amp;preview=2024/svenson2024aiarc.pdf">local copy</a></li>
+    <li id="pub-besker2024tra" data-key="besker2024tra" data-dropbox-url="">Terese Besker, Pontus Svenson, Zohreh Ranjbar, Christian Vos and Jörgen Einarsson, <a href="https://urn.kb.se/resolve?urn=urn:nbn:se:ri:diva-75990"><span class="titel">T.AI.TRÄ Trollhättan stads – AI-baserade trädinventering</span></a>. RISE Research Institutes of Sweden, RISE Rapport 2024:61.  <span class="tagg rapport">Report</span><!-- DROPBOX besker2024tra: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+</ol>
+<h3 class="ar" id="ar-2023">2023</h3>
+<ol class="publikationer">
+    <li id="pub-pettersson2023wildfire" data-key="pettersson2023wildfire" data-dropbox-url="">Marjorie Nawila Pettersson, Jakob Axelsson, Pontus Svenson and Anna Johansson, <a href="https://urn.kb.se/resolve?urn=urn:nbn:se:ri:diva-68052"><span class="titel">Towards a Risk Analysis Method for Systems of Systems: A Case Study on Wildfire Rescue Operations</span></a>. Proceedings of the 20th International ISCRAM Conference, pp. 530–545. <!-- DROPBOX pettersson2023wildfire: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-jolak2023batteries" data-key="jolak2023batteries" data-dropbox-url="https://www.dropbox.com/scl/fo/9t8bcxzyg1kco896pzoxk/ABQq0JFX5OmX_AgDYuSgl2Y?rlkey=xatg633yidi394srlagsi1c0o&amp;preview=2023/jolak2023batteries.pdf">Rodi Jolak, Terese Besker and Pontus Svenson, <a href="https://doi.org/10.1109/PREE57903.2023.10370719"><span class="titel">Building a Sustainable Business Ecosystem for EV Batteries: A Literature Study</span></a>. 2023 International Conference on Power and Renewable Energy Engineering (PREE), pp. 116–125.  <a class="pdf-dropbox" href="https://doi.org/10.1109/PREE57903.2023.10370719">DOI</a> <a class="pdf-dropbox" href="https://www.dropbox.com/scl/fo/9t8bcxzyg1kco896pzoxk/ABQq0JFX5OmX_AgDYuSgl2Y?rlkey=xatg633yidi394srlagsi1c0o&amp;preview=2023/jolak2023batteries.pdf">local copy</a></li>
+    <li id="pub-besker2023syntes" data-key="besker2023syntes" data-dropbox-url="">Terese Besker, Rodi Jolak and Pontus Svenson, <a href="https://ri.diva-portal.org/smash/get/diva2:1823635/FULLTEXT01.pdf"><span class="titel">Syntes: Affärsekosystem för cirkularitet av elbilsbatterier. Slutrapport</span></a>. RISE Research Institutes of Sweden.  <span class="tagg rapport">Report</span><!-- DROPBOX besker2023syntes: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+</ol>
+<h3 class="ar" id="ar-2022">2022</h3>
+<ol class="publikationer">
+    <li id="pub-axelsson2022capability" data-key="axelsson2022capability" data-dropbox-url="">Jakob Axelsson and Pontus Svenson, <a href="https://doi.org/10.1109/SOSE55472.2022.9812682"><span class="titel">On the Concepts of Capability and Constituent System Independence in Systems-of-Systems</span></a>. Proceedings of the 17th Annual System of Systems Engineering Conference (SoSE 2022), pp. 247–252.  <a class="pdf-dropbox" href="https://doi.org/10.1109/SOSE55472.2022.9812682">DOI</a><!-- DROPBOX axelsson2022capability: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-wikstrom2022orm" data-key="wikstrom2022orm" data-dropbox-url="https://www.dropbox.com/s/0bybith7z9d9u78/Orm_final.pdf?dl=0">Jenny Wikström, Pontus Svenson, Terese Besker, Simon Brantberger, Jörgen Einarsson, Charlotta Glantzberg, Robert Nilsson, Ludwig von Werder and Masoud Fadaei, <a href="https://www.dropbox.com/s/0bybith7z9d9u78/Orm_final.pdf?dl=0"><span class="titel">ORM – Det offentligas roll i mobilitets-SoS</span></a>. Final report, Vinnova, Kraftsamling för systeminnovation, Vinnova dnr 2021-04771.  <span class="tagg rapport">Report</span> <a class="pdf-dropbox" href="https://www.dropbox.com/s/0bybith7z9d9u78/Orm_final.pdf?dl=0">PDF</a></li>
+    <li id="pub-maus2022handbok" data-key="maus2022handbok" data-dropbox-url="https://www.dropbox.com/s/tgbauypgyfst0pc/MotFramtidensTransport_SoSv1.pdf?dl=0">MAUS-projektet, <a href="https://www.dropbox.com/s/tgbauypgyfst0pc/MotFramtidensTransport_SoSv1.pdf?dl=0"><span class="titel">Mot framtidens transportlösningar – med hjälp av system-av-system</span></a>. Handbook, version 1, RISE, Volvo Cars and AFRY.  <span class="tagg rapport">Report</span> <a class="pdf-dropbox" href="https://www.dropbox.com/s/tgbauypgyfst0pc/MotFramtidensTransport_SoSv1.pdf?dl=0">PDF</a></li>
+    <li id="pub-svenson2022constellations" data-key="svenson2022constellations" data-dropbox-url="">Pontus Svenson and Jakob Axelsson, <a href="https://doi.org/10.1109/SOSE55472.2022.9812675"><span class="titel">Initiation and Formation of Constellations in Systems of Systems</span></a>. Proceedings of the 17th Annual System of Systems Engineering Conference (SoSE 2022), pp. 340–345.  <a class="pdf-dropbox" href="https://doi.org/10.1109/SOSE55472.2022.9812675">DOI</a><!-- DROPBOX svenson2022constellations: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-svenson2022quality" data-key="svenson2022quality" data-dropbox-url="">Pontus Svenson, Thomas Olsson and Jakob Axelsson, <a href="https://doi.org/10.1109/SOSE55472.2022.9812663"><span class="titel">Constituent Systems Quality Requirements Engineering in Co-opetitive Systems of Systems</span></a>. Proceedings of the 17th Annual System of Systems Engineering Conference (SoSE 2022), pp. 347–352.  <a class="pdf-dropbox" href="https://doi.org/10.1109/SOSE55472.2022.9812663">DOI</a><!-- DROPBOX svenson2022quality: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+</ol>
+<h3 class="ar" id="ar-2021">2021</h3>
+<ol class="publikationer">
+    <li id="pub-svenson2021stay" data-key="svenson2021stay" data-dropbox-url="">Pontus Svenson and Jakob Axelsson, <a href="https://doi.org/10.1109/SOSE52739.2021.9497474"><span class="titel">Should I Stay or Should I Go? How Constituent Systems Decide to Join or Leave Constellations in Collaborative SoS</span></a>. Proceedings of the 16th International Conference of System of Systems Engineering (SoSE 2021), pp. 179–184.  <a class="pdf-dropbox" href="https://doi.org/10.1109/SOSE52739.2021.9497474">DOI</a><!-- DROPBOX svenson2021stay: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-svenson2021designmethod" data-key="svenson2021designmethod" data-dropbox-url="">Pontus Svenson, Frida Reichenberg and Jakob Axelsson, <a href="https://doi.org/10.1109/SOSE52739.2021.9497488"><span class="titel">A Design Method for Collaborative Systems of Systems Applied to Metropolitan Multi-Mode Transport System</span></a>. Proceedings of the 16th International Conference of System of Systems Engineering (SoSE 2021), pp. 13–18.  <a class="pdf-dropbox" href="https://doi.org/10.1109/SOSE52739.2021.9497488">DOI</a><!-- DROPBOX svenson2021designmethod: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-svenson2021resilience" data-key="svenson2021resilience" data-dropbox-url="https://www.dropbox.com/scl/fo/9t8bcxzyg1kco896pzoxk/ABQq0JFX5OmX_AgDYuSgl2Y?rlkey=xatg633yidi394srlagsi1c0o&amp;preview=2021/svenson2021resilience.pdf">Pontus Svenson, Kerstin Eriksson and Sara Janhäll, <a href="https://doi.org/10.1109/SOSE52739.2021.9497485"><span class="titel">Resilience in Systems of Systems: Electrified Transport Systems</span></a>. Proceedings of the 16th International Conference of System of Systems Engineering (SoSE 2021), pp. 162–167.  <a class="pdf-dropbox" href="https://doi.org/10.1109/SOSE52739.2021.9497485">DOI</a> <a class="pdf-dropbox" href="https://www.dropbox.com/scl/fo/9t8bcxzyg1kco896pzoxk/ABQq0JFX5OmX_AgDYuSgl2Y?rlkey=xatg633yidi394srlagsi1c0o&amp;preview=2021/svenson2021resilience.pdf">local copy</a></li>
+</ol>
+<h3 class="ar" id="ar-2020">2020</h3>
+<ol class="publikationer">
+    <li id="pub-axelsson2020platooning" data-key="axelsson2020platooning" data-dropbox-url="">Jakob Axelsson, Torsten Bergh, Alexander Johansson, Björn Mårdberg, Pontus Svenson and Viktor Åkesson, <a href="https://doi.org/10.23699/P0G2-TE75"><span class="titel">Truck Platooning Business Case Analysis</span></a>. RISE Research Institutes of Sweden, RISE Rapport 2020:07.  <span class="tagg rapport">Report</span> <a class="pdf-dropbox" href="https://doi.org/10.23699/P0G2-TE75">DOI</a><!-- DROPBOX axelsson2020platooning: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-svenson2020situation" data-key="svenson2020situation" data-dropbox-url="">Pontus Svenson and Jakob Axelsson, <a href="https://doi.org/10.1109/SoSE50414.2020.9130539"><span class="titel">Situation Awareness and Decision Making for Constituent Systems</span></a>. Proceedings of the 15th IEEE International Conference of System of Systems Engineering (SoSE 2020), pp. 361–366.  <a class="pdf-dropbox" href="https://doi.org/10.1109/SoSE50414.2020.9130539">DOI</a><!-- DROPBOX svenson2020situation: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+</ol>
+<h3 class="ar" id="ar-2019">2019</h3>
+<ol class="publikationer">
+    <li id="pub-svenson2019infoquality" data-key="svenson2019infoquality" data-dropbox-url="">Pontus Svenson, <a href="https://doi.org/10.1007/978-3-030-03643-0_10"><span class="titel">Information Quality and Social Networks</span></a>. In: Information Quality in Information Fusion and Decision Making, Éloi Bossé and Galina L. Rogova (eds.), Information Fusion and Data Science, pp. 207–218.  <span class="tagg ">Book chapter</span> <a class="pdf-dropbox" href="https://doi.org/10.1007/978-3-030-03643-0_10">DOI</a><!-- DROPBOX svenson2019infoquality: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+</ol>
+<h3 class="ar" id="ar-2014">2014</h3>
+<ol class="publikationer">
+    <li id="pub-amselem2014kvant" data-key="amselem2014kvant" data-dropbox-url="">Elias Amselem, Pontus Svenson and Linus Gisslén, <a href="https://www.foi.se/rapportsammanfattning?reportNo=FOI-R--3920--SE"><span class="titel">Kvantinformatik – teknisk prognos</span></a>. FOI, FOI-R--3920--SE.  <span class="tagg rapport">Report</span><!-- DROPBOX amselem2014kvant: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-kamrani2014customs" data-key="kamrani2014customs" data-dropbox-url="">Farzad Kamrani, Pontus Hörling, Thomas Jansson and Pontus Svenson, <a href="https://www.foi.se/download/18.7fd35d7f166c56ebe0b1004f/1542623790802/Multivariate-data-generation_FOI-S--4861--SE.pdf"><span class="titel">Multivariate Data Generation for Customs Risk Evaluation Tool</span></a>. Proceedings of the 2014 Winter Simulation Conference, pp. 4101–4102. <!-- DROPBOX kamrani2014customs: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-jandel2014restricted" data-key="jandel2014restricted" data-dropbox-url="">Magnus Jändel, Pontus Svenson and Ronnie Johansson, <a href="https://arxiv.org/abs/1706.05913"><span class="titel">Fusing Restricted Information</span></a>. Proceedings of the 17th International Conference on Information Fusion (FUSION 2014), pp. 1–9. <!-- DROPBOX jandel2014restricted: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-svenson2014aaas" data-key="svenson2014aaas" data-dropbox-url="">Pontus Svenson, <span class="titel">Container Security Research</span>. Presentation at the 2014 Annual Meeting of the American Association for the Advancement of Science (AAAS).  <span class="tagg ovrigt">Other</span><!-- DROPBOX svenson2014aaas: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+</ol>
+<h3 class="ar" id="ar-2013">2013</h3>
+<ol class="publikationer">
+    <li id="pub-johansson2013uncertain" data-key="johansson2013uncertain" data-dropbox-url="">Fredrik Johansson and Pontus Svenson, <a href="https://doi.org/10.1007/978-94-007-6359-3_3"><span class="titel">Constructing and Analyzing Uncertain Social Networks from Unstructured Textual Data</span></a>. In: Mining Social Networks and Security Informatics, Lecture Notes in Social Networks, pp. 41–61.  <span class="tagg ">Book chapter</span> <a class="pdf-dropbox" href="https://doi.org/10.1007/978-94-007-6359-3_3">DOI</a><!-- DROPBOX johansson2013uncertain: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-brynielsson2013weaksignals" data-key="brynielsson2013weaksignals" data-dropbox-url="">Joel Brynielsson, Andreas Horndahl, Fredrik Johansson, Lisa Kaati, Christian Mårtenson and Pontus Svenson, <a href="https://doi.org/10.1186/2190-8532-2-11"><span class="titel">Harvesting and Analysis of Weak Signals for Detecting Lone Wolf Terrorists</span></a>. Security Informatics 2(1), 11.  <a class="pdf-dropbox" href="https://doi.org/10.1186/2190-8532-2-11">DOI</a><!-- DROPBOX brynielsson2013weaksignals: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-dahlin2013ensemble" data-key="dahlin2013ensemble" data-dropbox-url="">Johan Dahlin and Pontus Svenson, <a href="https://arxiv.org/abs/1309.0242"><span class="titel">Ensemble Approaches for Improving Community Detection Methods</span></a>. arXiv:1309.0242.  <span class="tagg preprint">Preprint</span><!-- DROPBOX dahlin2013ensemble: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-forsell2013uav" data-key="forsell2013uav" data-dropbox-url="">Lars Forssell et al., <span class="titel">Obemannade luftfarkostsystem för territorialbevakning, tekniktrend 2030</span>. FOI, FOI-R--3662--SE.  <span class="tagg rapport">Report</span><!-- DROPBOX forsell2013uav: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-johansson2013situationsuppfattning" data-key="johansson2013situationsuppfattning" data-dropbox-url="">Ronnie Johansson, Peter Svenmarck and Pontus Svenson, <span class="titel">Teknik för förbättrad situationsuppfattning: Delrapport kunskapsöversikt</span>. FOI.  <span class="tagg rapport">Report</span><!-- DROPBOX johansson2013situationsuppfattning: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-gustavi2013taxonomy" data-key="gustavi2013taxonomy" data-dropbox-url="">Tove Gustavi and Pontus Svenson, <a href="https://doi.org/10.1109/ARES.2013.78"><span class="titel">Taxonomy for Port Security Systems</span></a>. 2013 Eighth International Conference on Availability, Reliability and Security (ARES), pp. 592–598.  <a class="pdf-dropbox" href="https://doi.org/10.1109/ARES.2013.78">DOI</a><!-- DROPBOX gustavi2013taxonomy: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+</ol>
+<h3 class="ar" id="ar-2012">2012</h3>
+<ol class="publikationer">
+    <li id="pub-martenson2012via" data-key="martenson2012via" data-dropbox-url="">Christian Mårtenson and Pontus Svenson, <a href="https://www.foi.se/rapportsammanfattning?reportNo=FOI-R--3533--SE"><span class="titel">Slutrapport Verktyg för informationshantering och analys (VIA)</span></a>. FOI, FOI-R--3533--SE.  <span class="tagg rapport">Report</span><!-- DROPBOX martenson2012via: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-asadi2012hits" data-key="asadi2012hits" data-dropbox-url="">Hirad Asadi, Christian Mårtenson, Pontus Svenson and Magnus Sköld, <a href="https://doi.org/10.1109/EISIC.2012.37"><span class="titel">The HiTS/ISAC Social Network Analysis Tool</span></a>. 2012 European Intelligence and Security Informatics Conference (EISIC), pp. 291–296.  <a class="pdf-dropbox" href="https://doi.org/10.1109/EISIC.2012.37">DOI</a><!-- DROPBOX asadi2012hits: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-brynielsson2012weaksignals" data-key="brynielsson2012weaksignals" data-dropbox-url="">Joel Brynielsson, Andreas Horndahl, Fredrik Johansson, Lisa Kaati, Christian Mårtenson and Pontus Svenson, <a href="https://doi.org/10.1109/EISIC.2012.20"><span class="titel">Analysis of Weak Signals for Detecting Lone Wolf Terrorists</span></a>. 2012 European Intelligence and Security Informatics Conference (EISIC), pp. 197–204.  <a class="pdf-dropbox" href="https://doi.org/10.1109/EISIC.2012.20">DOI</a><!-- DROPBOX brynielsson2012weaksignals: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-brynielsson2012positions" data-key="brynielsson2012positions" data-dropbox-url="">Joel Brynielsson, Lisa Kaati and Pontus Svenson, <a href="https://doi.org/10.1007/s13278-011-0032-x"><span class="titel">Social Positions and Simulation Relations</span></a>. Social Network Analysis and Mining 2(1), pp. 39–52.  <a class="pdf-dropbox" href="https://doi.org/10.1007/s13278-011-0032-x">DOI</a><!-- DROPBOX brynielsson2012positions: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-dahlin2012entity" data-key="dahlin2012entity" data-dropbox-url="">Johan Dahlin, Fredrik Johansson, Lisa Kaati, Christian Mårtenson and Pontus Svenson, <a href="https://doi.org/10.1109/ASONAM.2012.154"><span class="titel">Combining Entity Matching Techniques for Detecting Extremist Behavior on Discussion Boards</span></a>. 2012 IEEE/ACM International Conference on Advances in Social Networks Analysis and Mining (ASONAM), pp. 850–857.  <a class="pdf-dropbox" href="https://doi.org/10.1109/ASONAM.2012.154">DOI</a><!-- DROPBOX dahlin2012entity: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-ahlberg2012cbir" data-key="ahlberg2012cbir" data-dropbox-url="">Jörgen Ahlberg, Fredrik Johansson, Ronnie Johansson, Magnus Jändel, Anna Linderhed, Pontus Svenson and Gustav Tolt, <a href="https://www.foi.se/rapportsammanfattning?reportNo=FOI-R--3395--SE"><span class="titel">Content-Based Image Retrieval: An Introduction to Literature and Applications</span></a>. FOI, FOI-R--3395--SE.  <span class="tagg rapport">Report</span><!-- DROPBOX ahlberg2012cbir: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-jandel2012learnability" data-key="jandel2012learnability" data-dropbox-url="">Magnus Jändel, Pontus Svenson and Niclas Wadströmer, <a href="https://arxiv.org/abs/1705.06573"><span class="titel">Online Learnability of Statistical Relational Learning in Anomaly Detection</span></a>. Proceedings of the 15th International Conference on Information Fusion (FUSION 2012), pp. 1150–1157. <!-- DROPBOX jandel2012learnability: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-holmberg2012lessons" data-key="holmberg2012lessons" data-dropbox-url="https://www.dropbox.com/scl/fo/9t8bcxzyg1kco896pzoxk/ABQq0JFX5OmX_AgDYuSgl2Y?rlkey=xatg633yidi394srlagsi1c0o&amp;preview=2012/holmberg2012lessons.pdf">Martin Holmberg and Pontus Svenson, <a href="https://doi.org/10.1109/CogSIMA.2012.6188382"><span class="titel">Lessons Identified from the Use of Automated Information Fusion in Collaborative Environments</span></a>. 2012 IEEE International Multi-Disciplinary Conference on Cognitive Methods in Situation Awareness and Decision Support (CogSIMA), pp. 202–205.  <a class="pdf-dropbox" href="https://doi.org/10.1109/CogSIMA.2012.6188382">DOI</a> <a class="pdf-dropbox" href="https://www.dropbox.com/scl/fo/9t8bcxzyg1kco896pzoxk/ABQq0JFX5OmX_AgDYuSgl2Y?rlkey=xatg633yidi394srlagsi1c0o&amp;preview=2012/holmberg2012lessons.pdf">local copy</a></li>
+    <li id="pub-gustavi2012pattern" data-key="gustavi2012pattern" data-dropbox-url="">Tove Gustavi and Pontus Svenson, <a href="https://doi.org/10.1109/EISIC.2012.28"><span class="titel">Pattern Theory in Intelligence Analysis</span></a>. 2012 European Intelligence and Security Informatics Conference (EISIC), pp. 290.  <a class="pdf-dropbox" href="https://doi.org/10.1109/EISIC.2012.28">DOI</a><!-- DROPBOX gustavi2012pattern: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-franke2012fusion" data-key="franke2012fusion" data-dropbox-url="">Ulrik Franke, Ronnie Johansson, Christian Mårtenson and Pontus Svenson, <a href="https://www.foi.se/rapportsammanfattning?reportNo=FOI-R--3453--SE"><span class="titel">Fusion av information från heterogena källor</span></a>. FOI, FOI-R--3453--SE.  <span class="tagg rapport">Report</span><!-- DROPBOX franke2012fusion: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+</ol>
+<h3 class="ar" id="ar-2011">2011</h3>
+<ol class="publikationer">
+    <li id="pub-martenson2011via" data-key="martenson2011via" data-dropbox-url="">Christian Mårtenson, Henrik Artman, Joel Brynielsson, Marianela Garcia Lozano, Tove Gustavi, Andreas Horndahl, Pontus Hörling, Fredrik Johansson, Ronnie Johansson, Lisa Kaati, Daniel Oskarsson, Therese Palm and Pontus Svenson, <a href="https://www.foi.se/rapportsammanfattning?reportNo=FOI-R--3320--SE"><span class="titel">Årsrapport Verktyg för informationshantering och analys (VIA) 2011</span></a>. FOI, FOI-R--3320--SE.  <span class="tagg rapport">Report</span><!-- DROPBOX martenson2011via: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-gustavi2011hypotes" data-key="gustavi2011hypotes" data-dropbox-url="">Christian Mårtenson, Tove Gustavi, Fredrik Johansson and Pontus Svenson, <span class="titel">Datorstöd för hypoteshantering inom underrättelseanalys</span>. FOI, FOI-R--3214--SE.  <span class="tagg rapport">Report</span><!-- DROPBOX gustavi2011hypotes: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-johansson2011community" data-key="johansson2011community" data-dropbox-url="">Fredrik Johansson, Christian Mårtenson and Pontus Svenson, <a href="https://www.foi.se/download/18.7fd35d7f166c56ebe0bffd2/1542623691234/A-social-network-analysis_FOI-S--3760--SE.pdf"><span class="titel">A Social Network Analysis of the Information Fusion Community</span></a>. Proceedings of the 14th International Conference on Information Fusion (FUSION 2011), pp. 1763–1770. <!-- DROPBOX johansson2011community: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-dahlin2011community" data-key="dahlin2011community" data-dropbox-url="">Johan Dahlin and Pontus Svenson, <a href="https://doi.org/10.1109/EISIC.2011.58"><span class="titel">A Method for Community Detection in Uncertain Networks</span></a>. 2011 European Intelligence and Security Informatics Conference (EISIC), pp. 155–162.  <a class="pdf-dropbox" href="https://doi.org/10.1109/EISIC.2011.58">DOI</a><!-- DROPBOX dahlin2011community: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-dahlin2011tamsec" data-key="dahlin2011tamsec" data-dropbox-url="">Johan Dahlin and Pontus Svenson, <span class="titel">Community Detection in Uncertain Networks by Ensemble Approaches</span>. TAMSEC 2011 National Symposium on Technology and Methodology for Security and Crisis Management. <!-- DROPBOX dahlin2011tamsec: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-kaati2011ach" data-key="kaati2011ach" data-dropbox-url="">Lisa Kaati and Pontus Svenson, <a href="https://doi.org/10.1109/EISIC.2011.60"><span class="titel">Analysis of Competing Hypothesis for Investigating Lone Wolf Terrorist</span></a>. 2011 European Intelligence and Security Informatics Conference (EISIC), pp. 295–299.  <a class="pdf-dropbox" href="https://doi.org/10.1109/EISIC.2011.60">DOI</a><!-- DROPBOX kaati2011ach: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-kaati2011tamsec" data-key="kaati2011tamsec" data-dropbox-url="">Lisa Kaati and Pontus Svenson, <span class="titel">An Analysis Method for Investigating Lone Wolf Terrorists</span>. TAMSEC 2011 National Symposium on Technology and Methodology for Security and Crisis Management. <!-- DROPBOX kaati2011tamsec: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-holmberg2011commanders" data-key="holmberg2011commanders" data-dropbox-url="">Martin Holmberg and Pontus Svenson, <a href="https://urn.kb.se/resolve?urn=urn:nbn:se:fhs:diva-2270"><span class="titel">Information Fusion for Collaborating Commanders at Different Levels</span></a>. 16th International Command and Control Research and Technology Symposium (ICCRTS 2011), pp. 1–11. <!-- DROPBOX holmberg2011commanders: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-forsgren2011port" data-key="forsgren2011port" data-dropbox-url="">Robert Forsgren, Andreas Horndahl, Pontus Svenson and Edward Tjörnhammar, <a href="https://doi.org/10.1109/EISIC.2011.59"><span class="titel">Information Fusion for Port Security Decision Support</span></a>. 2011 European Intelligence and Security Informatics Conference (EISIC), pp. 292.  <a class="pdf-dropbox" href="https://doi.org/10.1109/EISIC.2011.59">DOI</a><!-- DROPBOX forsgren2011port: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+</ol>
+<h3 class="ar" id="ar-2010">2010</h3>
+<ol class="publikationer">
+    <li id="pub-brynielsson2010positions" data-key="brynielsson2010positions" data-dropbox-url="">Joel Brynielsson, Johanna Högberg, Lisa Kaati, Christian Mårtenson and Pontus Svenson, <a href="https://doi.org/10.1109/ASONAM.2010.52"><span class="titel">Detecting Social Positions Using Simulation</span></a>. Proceedings of the 2010 International Conference on Advances in Social Networks Analysis and Mining (ASONAM), pp. 48–55.  <a class="pdf-dropbox" href="https://doi.org/10.1109/ASONAM.2010.52">DOI</a><!-- DROPBOX brynielsson2010positions: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-svenson2010tamsec" data-key="svenson2010tamsec" data-dropbox-url="">Pontus Svenson, <span class="titel">Situation Monitoring and Threat Reasoning for Infrastructure Protection</span>. TAMSEC 2010. <!-- DROPBOX svenson2010tamsec: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-svenson2010via" data-key="svenson2010via" data-dropbox-url="">Pontus Svenson, Henrik Artman, Joel Brynielsson, Marianela Garcia Lozano, Tove Gustavi, Andreas Horndahl, Pontus Hörling, Fredrik Johansson, Ronnie Johansson, Lisa Kaati, Birgitta Kylesten, Christian Mårtenson and Jonathan Svensson, <span class="titel">Årsrapport Verktyg för informationshantering och analys (VIA) 2010</span>. FOI, FOI-R--3056--SE.  <span class="tagg rapport">Report</span><!-- DROPBOX svenson2010via: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-svenson2010bayesian" data-key="svenson2010bayesian" data-dropbox-url="">Pontus Svenson, Robert Forsgren, Birgitta Kylesten, Peter Berggren, Wong Rong Fah, Magdalene S. Choo and John K. Yew Hann, <a href="https://doi.org/10.1109/ICIF.2010.5711904"><span class="titel">Swedish–Singapore Studies of Bayesian Modelling Techniques for Tactical Intelligence Analysis</span></a>. Proceedings of the 13th International Conference on Information Fusion (FUSION 2010), pp. 1–8.  <a class="pdf-dropbox" href="https://doi.org/10.1109/ICIF.2010.5711904">DOI</a><!-- DROPBOX svenson2010bayesian: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-andler2010tamsec" data-key="andler2010tamsec" data-dropbox-url="">Sten F. Andler, Mikael Fredin and Pontus Svenson, <span class="titel">Smart Tracking of Information for Maritime Domain Awareness</span>. TAMSEC 2010. <!-- DROPBOX andler2010tamsec: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+</ol>
+<h3 class="ar" id="ar-2009">2009</h3>
+<ol class="publikationer">
+    <li id="pub-martenson2009assessment" data-key="martenson2009assessment" data-dropbox-url="">Christian Mårtenson and Pontus Svenson, <a href="https://www.foi.se/rapportsammanfattning?reportNo=FOI-R--2871--SE"><span class="titel">Technology to Support Assessment of Operations</span></a>. FOI, FOI-R--2871--SE.  <span class="tagg rapport">Report</span><!-- DROPBOX martenson2009assessment: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-martenson2009spie" data-key="martenson2009spie" data-dropbox-url="">Christian Mårtenson and Pontus Svenson, <a href="https://doi.org/10.1117/12.818544"><span class="titel">Information Supply for High-Level Fusion Services</span></a>. Intelligent Sensing, Situation Management, Impact Assessment, and Cyber-Sensing, Proc. SPIE, pp. 73520N.  <a class="pdf-dropbox" href="https://doi.org/10.1117/12.818544">DOI</a><!-- DROPBOX martenson2009spie: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-esrif2009" data-key="esrif2009" data-dropbox-url="">ESRIF, <span class="titel">ESRIF Final Report</span>. Contributor: Pontus Svenson.  <span class="tagg ovrigt">Other</span><!-- DROPBOX esrif2009: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-brynielsson2009tools" data-key="brynielsson2009tools" data-dropbox-url="">Joel Brynielsson, Andreas Horndahl, Lisa Kaati, Christian Mårtenson and Pontus Svenson, <a href="https://urn.kb.se/resolve?urn=urn:nbn:se:kth:diva-89594"><span class="titel">Development of Computerized Support Tools for Intelligence Work</span></a>. Proceedings of the 14th International Command and Control Research and Technology Symposium (ICCRTS 2009), pp. 1–24. <!-- DROPBOX brynielsson2009tools: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-schubert2009prediction" data-key="schubert2009prediction" data-dropbox-url="">Johan Schubert, Pontus Svenson and Christian Mårtenson, <a href="https://www.foi.se/download/18.7fd35d7f166c56ebe0b1007f/1542623793358/System-prediction-combining_FOI-S--3158--SE.pdf"><span class="titel">System Prediction Combining State Estimation with an Evidential Influence Diagram</span></a>. Proceedings of the 12th International Conference on Information Fusion (FUSION 2009), pp. 428–435. <!-- DROPBOX schubert2009prediction: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-andersson2009c4isr" data-key="andersson2009c4isr" data-dropbox-url="">Maria Andersson, Eva Dalberg, Per Grahn, Thomas Gundmark, Anders Hansson, Fredrik Lantz, Birgitta Kylesten, Sara Linder, David Lindgren, Jörgen Pihl, Eric Sjöberg and Pontus Svenson, <a href="https://www.foi.se/download/18.7fd35d7f166c56ebe0b10086/1542623793705/The-FOI-C4ISR-demonstration_FOI-S--3166--SE.pdf"><span class="titel">The FOI C4ISR Demonstration 2008</span></a>. Proceedings of the 12th International Conference on Information Fusion (FUSION 2009), pp. 1604–1612. <!-- DROPBOX andersson2009c4isr: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-holmberg2009plan" data-key="holmberg2009plan" data-dropbox-url="">Martin Holmberg and Pontus Svenson, <span class="titel">Combining Multi-Sensor Fusion and Information Fusion for Increased Situation Awareness: A Research Plan</span>. Proceedings of the Skövde Workshop on Information Fusion Topics (SWIFT 2009). <!-- DROPBOX holmberg2009plan: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-lundin2009uncertainty" data-key="lundin2009uncertainty" data-dropbox-url="">Mikael Lundin, Pontus Hörling and Pontus Svenson, <a href="https://www.foi.se/download/18.7fd35d7f166c56ebe0b10093/1542623794891/Uncertainty-modelling-for-threat_FOI-S--3123--SE.pdf"><span class="titel">Uncertainty Modelling for Threat Analysis</span></a>. Proceedings of the 14th International Command and Control Research and Technology Symposium (ICCRTS 2009), pp. 1–21. <!-- DROPBOX lundin2009uncertainty: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-svenson2009bg2011" data-key="svenson2009bg2011" data-dropbox-url="">Pontus Svenson, Peter Berggren, Joel Brynielsson, Luigi Ferrara, Robert Forsgren, Gunnar Holm, Andreas Horndahl, Pontus Hörling, Lisa Kaati, Birgitta Kylesten, Mikael Lundin, Christian Mårtenson, Johan Schubert, Eric Sjöberg, Pernilla Svan, Per Svensson, Edward Tjörnhammar and Johan Walter, <a href="https://www.foi.se/rapportsammanfattning?reportNo=FOI-R--2859--SE"><span class="titel">Slutrapport från FoT-projekt Situations- och hotanalys för battlegroup 2011</span></a>. FOI, FOI-R--2859--SE.  <span class="tagg rapport">Report</span><!-- DROPBOX svenson2009bg2011: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-andler2009smartracin" data-key="andler2009smartracin" data-dropbox-url="">Sten F. Andler, Mikael Fredin, Per M. Gustavsson, Joeri van Laere, Maria Nilsson and Pontus Svenson, <a href="https://doi.org/10.1117/12.818567"><span class="titel">SMARTracIn: A Concept for Spoof Resistant Tracking of Vessels and Detection of Adverse Intentions</span></a>. Sensors, and Command, Control, Communications, and Intelligence (C3I) Technologies for Homeland Security and Homeland Defense VIII, Proc. SPIE, pp. 73050G.  <a class="pdf-dropbox" href="https://doi.org/10.1117/12.818567">DOI</a><!-- DROPBOX andler2009smartracin: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+</ol>
+<h3 class="ar" id="ar-2008">2008</h3>
+<ol class="publikationer">
+    <li id="pub-martenson2008oic" data-key="martenson2008oic" data-dropbox-url="">Christian Mårtenson and Pontus Svenson, <span class="titel">Information Model for Non-Hierarchical Information Management</span>. Ontology for the Intelligence Community (OIC 2008).  <span class="tagg ovrigt">Other</span><!-- DROPBOX martenson2008oic: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-brynielsson2008toolbox" data-key="brynielsson2008toolbox" data-dropbox-url="">Joel Brynielsson, Andreas Horndahl, Lisa Kaati, Christian Mårtenson and Pontus Svenson, <a href="https://urn.kb.se/resolve?urn=urn:nbn:se:kth:diva-89592"><span class="titel">A Vision of a Toolbox for Intelligence Production</span></a>. Proceedings of the Skövde Workshop on Information Fusion Topics (SWIFT 2008), pp. 77–80. <!-- DROPBOX brynielsson2008toolbox: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-ferrara2008organized" data-key="ferrara2008organized" data-dropbox-url="">Luigi Ferrara, Christian Mårtenson, Pontus Svenson, Per Svensson, Justo Hidalgo, Anastasio Molano and Anders L. Madsen, <a href="https://doi.org/10.1007/978-3-540-69304-8_18"><span class="titel">Integrating Data Sources and Network Analysis Tools to Support the Fight Against Organized Crime</span></a>. In: Intelligence and Security Informatics, Lecture Notes in Computer Science 5075, pp. 171–182.  <span class="tagg ">Book chapter</span> <a class="pdf-dropbox" href="https://doi.org/10.1007/978-3-540-69304-8_18">DOI</a><!-- DROPBOX ferrara2008organized: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-horling2008indikatorer" data-key="horling2008indikatorer" data-dropbox-url="">Pontus Hörling, Mikael Lundin, Christian Mårtenson and Pontus Svenson, <a href="https://www.foi.se/rapportsammanfattning?reportNo=FOI-R--2535--SE"><span class="titel">Informationsmodeller och indikatorer för situations- och hotbeskrivning</span></a>. FOI, FOI-R--2535--SE.  <span class="tagg rapport">Report</span><!-- DROPBOX horling2008indikatorer: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-svenson2008missionplanning" data-key="svenson2008missionplanning" data-dropbox-url="">Pontus Svenson, <span class="titel">Decision Support Systems: Information Fusion for Battle Groups</span>. Talk at Mission Planning 2008, FOI-S--3027--SE.  <span class="tagg ovrigt">Other</span><!-- DROPBOX svenson2008missionplanning: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-svenson2008omvarld" data-key="svenson2008omvarld" data-dropbox-url="">Pontus Svenson, <span class="titel">Omvärldsanalys informationsfusion 2007–2008</span>. FOI, FOI-R--2536--SE.  <span class="tagg rapport">Report</span><!-- DROPBOX svenson2008omvarld: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-svenson2008uncertain" data-key="svenson2008uncertain" data-dropbox-url="">Pontus Svenson, <span class="titel">Social Network Analysis of Uncertain Networks</span>. Proceedings of the Skövde Workshop on Information Fusion Topics (SWIFT 2008). <!-- DROPBOX svenson2008uncertain: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-forsgren2008impactorium" data-key="forsgren2008impactorium" data-dropbox-url="">Robert Forsgren, Lisa Kaati, Christian Mårtenson, Pontus Svenson and Edward Tjörnhammar, <span class="titel">An Overview of the Impactorium Tools 2008</span>. Proceedings of the Skövde Workshop on Information Fusion Topics (SWIFT 2008). <!-- DROPBOX forsgren2008impactorium: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-gundmark2008ledningssystem" data-key="gundmark2008ledningssystem" data-dropbox-url="">Thomas Gundmark, Eva Dalberg, Pontus Svenson, David Lindgren, Per Grahn, Sara Linder, Anders Hansson and Birgitta Kylesten, <a href="https://www.foi.se/rapportsammanfattning?reportNo=FOI-R--2645--SE"><span class="titel">Ledningssystem – demonstration och värdering av teknik och metodik: slutrapport</span></a>. FOI, FOI-R--2645--SE.  <span class="tagg rapport">Report</span><!-- DROPBOX gundmark2008ledningssystem: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-berg2008textclustering" data-key="berg2008textclustering" data-dropbox-url="">Tomas Berg, Christian Mårtenson and Pontus Svenson, <a href="https://www.foi.se/download/18.7fd35d7f166c56ebe0b10098/1542623795118/Using-text-clustering-for-intelligence-classification_FOI-S--2930--SE.pdf"><span class="titel">Using Text Clustering for Intelligence Classification</span></a>. In: Stockholm Contributions to Military-Technology 2007, Martin Norsell (eds.), pp. 22–34.  <span class="tagg ">Book chapter</span><!-- DROPBOX berg2008textclustering: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+</ol>
+<h3 class="ar" id="ar-2007">2007</h3>
+<ol class="publikationer">
+    <li id="pub-berggren2007omvarld" data-key="berggren2007omvarld" data-dropbox-url="">Peter Berggren, Pontus Hörling, Christian Mårtenson, Johan Schubert, Robert Suzic and Pontus Svenson, <a href="https://www.foi.se/rapportsammanfattning?reportNo=FOI-R--2252--SE"><span class="titel">Viktig informationsfusionsforskning i omvärlden 2006</span></a>. FOI, FOI-R--2252--SE.  <span class="tagg rapport">Report</span><!-- DROPBOX berggren2007omvarld: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-svenson2007impact" data-key="svenson2007impact" data-dropbox-url="">Pontus Svenson, Tomas Berg, Pontus Hörling, Michael Malm and Christian Mårtenson, <a href="https://doi.org/10.1109/ICIF.2007.4408072"><span class="titel">Using the Impact Matrix for Predictive Situational Awareness</span></a>. Proceedings of the 10th International Conference on Information Fusion (FUSION 2007), pp. 1–7.  <a class="pdf-dropbox" href="https://doi.org/10.1109/ICIF.2007.4408072">DOI</a><!-- DROPBOX svenson2007impact: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-ahlberg2007demonstrator" data-key="ahlberg2007demonstrator" data-dropbox-url="">Simon Ahlberg, Pontus Hörling, Katarina Johansson, Karsten Jöred, Hedvig Kjellström, Christian Mårtenson, Göran Neider, Johan Schubert, Pontus Svenson, Per Svensson and Johan Walter, <a href="https://doi.org/10.1016/j.inffus.2005.11.002"><span class="titel">An Information Fusion Demonstrator for Tactical Intelligence Processing in Network-Based Defense</span></a>. Information Fusion 8(1), pp. 84–107.  <a class="pdf-dropbox" href="https://doi.org/10.1016/j.inffus.2005.11.002">DOI</a><!-- DROPBOX ahlberg2007demonstrator: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-berg2007miltech" data-key="berg2007miltech" data-dropbox-url="">Tomas Berg, Christian Mårtenson and Pontus Svenson, <a href="https://www.foi.se/download/18.7fd35d7f166c56ebe0b10097/1542623795078/Using-text-clustering_FOI-S--2577--SE.pdf"><span class="titel">Using Text Clustering for Intelligence Classification</span></a>. Proceedings of the 3rd International Conference on Military Technology (MilTech3), pp. 1–8. <!-- DROPBOX berg2007miltech: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-berg2007impactsais" data-key="berg2007impactsais" data-dropbox-url="">Tomas Berg, Pontus Hörling, Michael Malm, Christian Mårtenson and Pontus Svenson, <a href="https://www.foi.se/download/18.7fd35d7f166c56ebe0b10099/1542623795165/Using-the-impact-matrix_FOI-S--2576--SE.pdf"><span class="titel">Using the Impact Matrix for Predictive Situational Awareness</span></a>. Proceedings of the 24th Annual Workshop of the Swedish Artificial Intelligence Society (SAIS 2007). <!-- DROPBOX berg2007impactsais: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+</ol>
+<h3 class="ar" id="ar-2006">2006</h3>
+<ol class="publikationer">
+    <li id="pub-horling2006ootw" data-key="horling2006ootw" data-dropbox-url="">Pontus Hörling, Christian Mårtenson, Johan Schubert, Robert Suzic and Pontus Svenson, <a href="https://www.foi.se/rapportsammanfattning?reportNo=FOI-R--2000--SE"><span class="titel">A Survey of Some Information Fusion Research Fields Applicable in Operations Other Than War</span></a>. FOI, FOI-R--2000--SE.  <span class="tagg rapport">Report</span><!-- DROPBOX horling2006ootw: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-horling2006tmdi" data-key="horling2006tmdi" data-dropbox-url="">Pontus Hörling, Katarina Johansson, Birgitta Kylesten, Christian Mårtenson, Johan Schubert, Robert Suzic and Pontus Svenson, <a href="https://www.foi.se/rapportsammanfattning?reportNo=FOI-R--2164--SE"><span class="titel">Slutrapport från FoT-projekt Teknik, Metodik och Demonstrationssystem för Informationsfusion (TMDI)</span></a>. FOI, FOI-R--2164--SE.  <span class="tagg rapport">Report</span><!-- DROPBOX horling2006tmdi: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-svenson2006cimi_ootw" data-key="svenson2006cimi_ootw" data-dropbox-url="">Pontus Svenson, <span class="titel">Force Aggregation for OOTW: Classification Based on Capabilities</span>. Proceedings of the Conference on Civil and Military Readiness (CIMI 2006). <!-- DROPBOX svenson2006cimi_ootw: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-svenson2006complex" data-key="svenson2006complex" data-dropbox-url="">Pontus Svenson, <a href="https://doi.org/10.1109/ICIF.2006.301554"><span class="titel">Complex Networks and Social Network Analysis in Information Fusion</span></a>. Proceedings of the 9th International Conference on Information Fusion (FUSION 2006), pp. 1–7.  <a class="pdf-dropbox" href="https://doi.org/10.1109/ICIF.2006.301554">DOI</a><!-- DROPBOX svenson2006complex: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-svenson2006smi" data-key="svenson2006smi" data-dropbox-url="">Pontus Svenson, <span class="titel">Decision Support for Battle Groups</span>. SMI Military Data Fusion Conference.  <span class="tagg ovrigt">Other</span><!-- DROPBOX svenson2006smi: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-svenson2006cimi_sbplan" data-key="svenson2006cimi_sbplan" data-dropbox-url="">Pontus Svenson and Christian Mårtenson, <span class="titel">SB-Plan: Simulation-Based Support for Resource Allocation and Mission Planning</span>. Proceedings of the Conference on Civil and Military Readiness (CIMI 2006). <!-- DROPBOX svenson2006cimi_sbplan: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-svenson2006cimi_sna" data-key="svenson2006cimi_sna" data-dropbox-url="">Pontus Svenson, Per Svensson and Hugo Tullberg, <span class="titel">Social Network Analysis and Information Fusion for Anti-Terrorism</span>. Proceedings of the Conference on Civil and Military Readiness (CIMI 2006). <!-- DROPBOX svenson2006cimi_sna: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-suzic2006plan" data-key="suzic2006plan" data-dropbox-url="">Robert Suzic and Pontus Svenson, <a href="https://doi.org/10.1109/ICIF.2006.301668"><span class="titel">Capabilities-Based Plan Recognition</span></a>. Proceedings of the 9th International Conference on Information Fusion (FUSION 2006), pp. 1–7.  <a class="pdf-dropbox" href="https://doi.org/10.1109/ICIF.2006.301668">DOI</a><!-- DROPBOX suzic2006plan: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-berg2006usercentric" data-key="berg2006usercentric" data-dropbox-url="">Tomas Berg, Pontus Hörling, Birgitta Kylesten, Michael Malm, Christian Mårtenson, Pontus Svenson, Per Svensson and Johan Walter, <a href="https://www.foi.se/rapportsammanfattning?reportNo=FOI-R--2052--SE"><span class="titel">User Centric Situation Awareness: Assessing Adversary Organization and Future Events</span></a>. FOI, FOI-R--2052--SE.  <span class="tagg rapport">Report</span><!-- DROPBOX berg2006usercentric: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+</ol>
+<h3 class="ar" id="ar-2005">2005</h3>
+<ol class="publikationer">
+    <li id="pub-fmv2005prognos" data-key="fmv2005prognos" data-dropbox-url=""><span class="titel">Teknisk prognos 2005: Komplexa system</span>. FMV, 21121:57900/2005.  <span class="tagg ovrigt">Other</span><!-- DROPBOX fmv2005prognos: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-martenson2005sensor" data-key="martenson2005sensor" data-dropbox-url="">Christian Mårtenson and Pontus Svenson, <a href="https://doi.org/10.1109/ICIF.2005.1591906"><span class="titel">Evaluating Sensor Allocations Using Equivalence Classes of Multi-Target Paths</span></a>. Proceedings of the 8th International Conference on Information Fusion (FUSION 2005).  <a class="pdf-dropbox" href="https://doi.org/10.1109/ICIF.2005.1591906">DOI</a><!-- DROPBOX martenson2005sensor: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-martenson2005swar" data-key="martenson2005swar" data-dropbox-url="">Christian Mårtenson and Pontus Svenson, <span class="titel">Using Equivalence Classes of Multi-Target Paths for Sensor Plan Evaluation</span>. Proceedings of SWAR 2005. <!-- DROPBOX martenson2005swar: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-sidenbladh2005future" data-key="sidenbladh2005future" data-dropbox-url="">Hedvig Sidenbladh, Pontus Svenson and Johan Schubert, <a href="https://doi.org/10.1109/ICIF.2005.1591962"><span class="titel">Comparing Future Situation Pictures</span></a>. Proceedings of the 8th International Conference on Information Fusion (FUSION 2005), pp. 963–968.  <a class="pdf-dropbox" href="https://doi.org/10.1109/ICIF.2005.1591962">DOI</a><!-- DROPBOX sidenbladh2005future: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-malm2005kollektivt" data-key="malm2005kollektivt" data-dropbox-url="">Michael Malm, Göran Neider, Johan Stjernberger and Pontus Svenson, <a href="https://www.foi.se/rapportsammanfattning?reportNo=FOI-R--1584--SE"><span class="titel">Kollektivt beteende och tidig förvarning. Beslutsstöd sökes för internationella operationer</span></a>. FOI, FOI-R--1584--SE.  <span class="tagg rapport">Report</span><!-- DROPBOX malm2005kollektivt: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-svenson2005equivalence" data-key="svenson2005equivalence" data-dropbox-url="">Pontus Svenson, <a href="https://doi.org/10.1117/12.616953"><span class="titel">Equivalence Classes of Future Paths for Sensor Allocation and Threat Analysis</span></a>. Signal and Data Processing of Small Targets 2005, Proc. SPIE, pp. 591313.  <a class="pdf-dropbox" href="https://doi.org/10.1117/12.616953">DOI</a><!-- DROPBOX svenson2005equivalence: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-svenson2005phase" data-key="svenson2005phase" data-dropbox-url="">Pontus Svenson, <a href="https://doi.org/10.1117/12.602741"><span class="titel">Exploiting Phase Transitions for Fusion Optimization Problems</span></a>. Signal Processing, Sensor Fusion, and Target Recognition XIV, Proc. SPIE, pp. 44–52.  <a class="pdf-dropbox" href="https://doi.org/10.1117/12.602741">DOI</a><!-- DROPBOX svenson2005phase: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-svenson2005randomsets" data-key="svenson2005randomsets" data-dropbox-url="">Pontus Svenson, <a href="https://doi.org/10.1109/ICIF.2005.1591950"><span class="titel">Capabilities-Based Force Aggregation Using Random Sets</span></a>. Proceedings of the 8th International Conference on Information Fusion (FUSION 2005), pp. 1–7.  <a class="pdf-dropbox" href="https://doi.org/10.1109/ICIF.2005.1591950">DOI</a><!-- DROPBOX svenson2005randomsets: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-svenson2005complex" data-key="svenson2005complex" data-dropbox-url="">Pontus Svenson, Christian Mårtenson and Christian Carling, <a href="https://www.foi.se/rapportsammanfattning?reportNo=FOI-R--1766--SE"><span class="titel">Complex Networks: Models and Dynamics</span></a>. FOI, FOI-R--1766--SE.  <span class="tagg rapport">Report</span><!-- DROPBOX svenson2005complex: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-johansson2005sdp" data-key="johansson2005sdp" data-dropbox-url="">Ronnie Johansson, Christian Mårtenson, Robert Suzic and Pontus Svenson, <a href="https://www.foi.se/rapportsammanfattning?reportNo=FOI-R--1666--SE"><span class="titel">Stochastic Dynamic Programming for Resource Allocation</span></a>. FOI, FOI-R--1666--SE.  <span class="tagg rapport">Report</span><!-- DROPBOX johansson2005sdp: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+</ol>
+<h3 class="ar" id="ar-2004">2004</h3>
+<ol class="publikationer">
+    <li id="pub-sidenbladh2004trackers" data-key="sidenbladh2004trackers" data-dropbox-url="">Hedvig Sidenbladh, Pontus Svenson and Johan Schubert, <a href="https://doi.org/10.1117/12.542024"><span class="titel">Comparing Multi-Target Trackers on Different Force Unit Levels</span></a>. Signal Processing, Sensor Fusion, and Target Recognition XIII, Proc. SPIE, pp. 306–314.  <a class="pdf-dropbox" href="https://doi.org/10.1117/12.542024">DOI</a><!-- DROPBOX sidenbladh2004trackers: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-schubert2004ifd03" data-key="schubert2004ifd03" data-dropbox-url="">Johan Schubert, Christian Mårtenson, Hedvig Sidenbladh, Pontus Svenson and Johan Walter, <a href="https://urn.kb.se/resolve?urn=urn:nbn:se:kth:diva-49457"><span class="titel">Methods and System Design of the IFD03 Information Fusion Demonstrator</span></a>. Proceedings of the 9th International Command and Control Research and Technology Symposium (ICCRTS 2004), pp. 1–29. <!-- DROPBOX schubert2004ifd03: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-svenson2004extremal" data-key="svenson2004extremal" data-dropbox-url="">Pontus Svenson, <a href="https://doi.org/10.1117/12.542027"><span class="titel">Extremal Optimization for Sensor Report Pre-Processing</span></a>. Signal Processing, Sensor Fusion, and Target Recognition XIII, Proc. SPIE, pp. 162–171.  <a class="pdf-dropbox" href="https://doi.org/10.1117/12.542027">DOI</a><!-- DROPBOX svenson2004extremal: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-svenson2004swarm" data-key="svenson2004swarm" data-dropbox-url="">Pontus Svenson, Christian Mårtenson, Hedvig Sidenbladh and Michael Malm, <a href="https://www.foi.se/rapportsammanfattning?reportNo=FOI-R--1180--SE"><span class="titel">Swarm Intelligence for Logistics: Background</span></a>. FOI, FOI-R--1180--SE.  <span class="tagg rapport">Report</span><!-- DROPBOX svenson2004swarm: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-ahlberg2004sysdoc" data-key="ahlberg2004sysdoc" data-dropbox-url="">Simon Ahlberg, Pontus Hörling, Christian Mårtenson, Göran Neider, Hedvig Sidenbladh, Pontus Svenson, Per Svensson and Johan Walter, <span class="titel">System Documentation on the FOI Information Fusion Demonstrator 03 (IFD03)</span>. FOI, FOI-D--0184--SE.  <span class="tagg rapport">Report</span><!-- DROPBOX ahlberg2004sysdoc: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-ahlberg2004ifd03" data-key="ahlberg2004ifd03" data-dropbox-url="">Simon Ahlberg, Pontus Hörling, Karsten Jöred, Christian Mårtenson, Göran Neider, Johan Schubert, Hedvig Sidenbladh, Pontus Svenson, Per Svensson, Katarina Undén and Johan Walter, <a href="https://urn.kb.se/resolve?urn=urn:nbn:se:kth:diva-49460"><span class="titel">The IFD03 Information Fusion Demonstrator</span></a>. Proceedings of the 7th International Conference on Information Fusion (FUSION 2004), pp. 936–943. <!-- DROPBOX ahlberg2004ifd03: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-ahlberg2004ifd03report" data-key="ahlberg2004ifd03report" data-dropbox-url="">Simon Ahlberg, Pontus Hörling, Karsten Jöred, Christian Mårtenson, Göran Neider, Johan Schubert, Hedvig Sidenbladh, Pontus Svenson, Per Svensson, Katarina Undén and Johan Walter, <a href="https://www.foi.se/rapportsammanfattning?reportNo=FOI-R--1413--SE"><span class="titel">The IFD03 Information Fusion Demonstrator – Requirements, Methodology, Design and Experiences</span></a>. FOI, FOI-R--1413--SE.  <span class="tagg rapport">Report</span><!-- DROPBOX ahlberg2004ifd03report: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+</ol>
+<h3 class="ar" id="ar-2003">2003</h3>
+<ol class="publikationer">
+    <li id="pub-carling2003flock" data-key="carling2003flock" data-dropbox-url="">Christian Carling, Pontus Svenson, Christian Mårtenson and Henrik Carlsen, <a href="https://www.foi.se/download/18.7fd35d7f166c56ebe0bffb8/1542623689931/A-flock-based-model-for-ad-hoc_FOI-S--0919--SE.pdf"><span class="titel">A Flock-Based Model for Ad Hoc Communication Networks</span></a>. Proceedings of the 8th International Command and Control Research and Technology Symposium (ICCRTS 2003). <!-- DROPBOX carling2003flock: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-svenson2003ants" data-key="svenson2003ants" data-dropbox-url="">Pontus Svenson and Hedvig Sidenbladh, <a href="https://doi.org/10.1109/ICIF.2003.177362"><span class="titel">Determining Possible Avenues of Approach Using ANTS</span></a>. Proceedings of the 6th International Conference on Information Fusion (FUSION 2003), pp. 1110–1117.  <a class="pdf-dropbox" href="https://doi.org/10.1109/ICIF.2003.177362">DOI</a><!-- DROPBOX svenson2003ants: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+</ol>
+<h3 class="ar" id="ar-2002">2002</h3>
+<ol class="publikationer">
+    <li id="pub-svenson2002damage" data-key="svenson2002damage" data-dropbox-url="">Pontus Svenson and Desmond A. Johnston, <a href="https://doi.org/10.1103/PhysRevE.65.036105"><span class="titel">Damage Spreading in Small World Ising Models</span></a>. Physical Review E 65(3), 036105.  <a class="pdf-dropbox" href="https://doi.org/10.1103/PhysRevE.65.036105">DOI</a><!-- DROPBOX svenson2002damage: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+</ol>
+<h3 class="ar" id="ar-2001">2001</h3>
+<ol class="publikationer">
+    <li id="pub-svenson2001freezing" data-key="svenson2001freezing" data-dropbox-url="">Pontus Svenson, <a href="https://doi.org/10.1103/PhysRevE.64.036122"><span class="titel">Freezing in Random Graph Ferromagnets</span></a>. Physical Review E 64(3), 036122.  <a class="pdf-dropbox" href="https://doi.org/10.1103/PhysRevE.64.036122">DOI</a><!-- DROPBOX svenson2001freezing: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-svenson2001neel" data-key="svenson2001neel" data-dropbox-url="">Pontus Svenson, <a href="https://arxiv.org/abs/cs/0107015"><span class="titel">From Néel to NPC: Colouring Small Worlds</span></a>. arXiv:cs/0107015.  <span class="tagg preprint">Preprint</span><!-- DROPBOX svenson2001neel: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-svenson2001thesis" data-key="svenson2001thesis" data-dropbox-url="">Pontus Svenson, <a href="https://research.chalmers.se/en/publication/617"><span class="titel">A Random Walk in Statistical Physics</span></a>. PhD thesis, Chalmers University of Technology and Göteborg University.  <span class="tagg ">Thesis</span><!-- DROPBOX svenson2001thesis: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-svenson2001aps" data-key="svenson2001aps" data-dropbox-url="">Pontus Svenson and Desmond A. Johnston, <span class="titel">Damage Spreading and Phase Transition in Small World Ising Models</span>. APS March Meeting 2001, Q16.008.  <span class="tagg ovrigt">Other</span><!-- DROPBOX svenson2001aps: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+</ol>
+<h3 class="ar" id="ar-2000">2000</h3>
+<ol class="publikationer">
+    <li id="pub-svenson2000epcc" data-key="svenson2000epcc" data-dropbox-url="">Pontus Svenson, <span class="titel">Disordered Spin Models</span>. EPCC.  <span class="tagg ovrigt">Other</span><!-- DROPBOX svenson2000epcc: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+</ol>
+<h3 class="ar" id="ar-1999">1999</h3>
+<ol class="publikationer">
+    <li id="pub-svenson1999ictp" data-key="svenson1999ictp" data-dropbox-url="">Pontus Svenson, <span class="titel">Phase Transitions in Generalised Constraint Satisfaction Problems</span>. Poster, ICTP workshop.  <span class="tagg ovrigt">Other</span><!-- DROPBOX svenson1999ictp: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-svenson1999itp" data-key="svenson1999itp" data-dropbox-url="">Pontus Svenson, <a href="https://fy.chalmers.se/OLDUSERS/tfkps/papers.html"><span class="titel">Monte Carlo Studies of Ferromagnetic Ising Models on Random Graphs</span></a>. Göteborg ITP, 99-01.  <span class="tagg ovrigt">Other</span><!-- DROPBOX svenson1999itp: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-svenson1999lic" data-key="svenson1999lic" data-dropbox-url="">Pontus Svenson, <a href="https://fy.chalmers.se/OLDUSERS/tfkps/pubs/weblc.pdf"><span class="titel">Relaxation in Constraint Satisfaction Problems</span></a>. Licentiate thesis, Chalmers University of Technology and Göteborg University.  <span class="tagg ">Thesis</span><!-- DROPBOX svenson1999lic: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="pub-svenson1999relaxation" data-key="svenson1999relaxation" data-dropbox-url="">Pontus Svenson and Mats G. Nordahl, <a href="https://doi.org/10.1103/PhysRevE.59.3983"><span class="titel">Relaxation in Graph Coloring and Satisfiability Problems</span></a>. Physical Review E 59(4), pp. 3983–3999.  <a class="pdf-dropbox" href="https://doi.org/10.1103/PhysRevE.59.3983">DOI</a><!-- DROPBOX svenson1999relaxation: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+</ol>
+<h3 class="ar" id="ar-1996">1996</h3>
+<ol class="publikationer">
+    <li id="pub-svenson1996msc" data-key="svenson1996msc" data-dropbox-url="">Pontus Svenson, <a href="https://fy.chalmers.se/OLDUSERS/tfkps/ms.html"><span class="titel">Equation of Stars and Clouds</span></a>. Master&#x27;s thesis, Chalmers University of Technology.  <span class="tagg ovrigt">Other</span><!-- DROPBOX svenson1996msc: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+</ol>
+<h3 class="ar" id="ar-utan-ar">No year</h3>
+<ol class="publikationer">
+    <li id="pub-dahlin_extremists" data-key="dahlin_extremists" data-dropbox-url="">Johan Dahlin, Fredrik Johansson, Lisa Kaati, Christian Mårtenson and Pontus Svenson, <span class="titel">Combining Entity Matching Techniques for Detecting Violent Extremists</span>. Preprint.  <span class="tagg preprint">Preprint</span><!-- DROPBOX dahlin_extremists: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+</ol>
+<!-- PUBLIKATIONER SLUT -->
+</section>
+
+<!-- ===================== FLIK: OM SYSTEM AV SYSTEM ===================== -->
+<section class="flik" id="om-sos" aria-labelledby="rubrik-om-sos">
+  <h2 id="rubrik-om-sos">Om system av system</h2>
+
+  <p>
+    Ett system av system (SoS) är en uppsättning självständiga system (CS – Constituent Systems) som
+    interagerar för att skapa förmågor som inget av de ingående systemen kan åstadkomma
+    på egen hand. Ett CS kan samtidigt ingå i flera SoS. Självständigheten hos de
+    ingående systemen är en viktig och central ingrediens i ett SoS.
   </p>
 
-<p> Vetenskapliga publikationer baserade på Maus och Orm men publicerade efter projektens slut:
-<ul>
-   <li> .. </li>
-</ul>
-   
-</p>
+  <h3>Självständiga aktörer och förmågor</h3>
+  <p>
+    De ingående systemen kan ses som självständiga aktörer som själva väljer när och hur de
+    använder sina förmågor. Förmåga och mål hålls isär: ett CS bidrar med sina förmågor till
+    ett SoS men har också egna mål, som inte behöver sammanfalla med SoS:ets. Därför kan ett SoS
+    inte styras som ett enda system. Det som SoS:et åstadkommer växer fram ur hur de ingående
+    systemen väljer att samverka.
+  </p>
+  <p>
+    Ett SoS är inte statiskt. De ingående systemen kan gå med i och lämna ett SoS, och SoS bildar
+    dynamiska konstellationer – tillfälliga grupperingar av CS som tillsammans tillhandahåller en
+    viss förmåga. Hur konstellationer initieras och bildas, och hur CS beslutar att gå med i eller
+    lämna dem, är centrala forskningsfrågor.
+  </p>
 
+  <h3>Öppna och co-opetitiva SoS</h3>
+  <p>Två typer av SoS är särskilt viktiga:</p>
+  <ul>
+    <li>Ett öppet SoS är ett SoS till vilket nya aktörer kan ansluta sina CS, medan ett stängt SoS består av de CS som ingick vid start.</li>
+    <li>Ett co-opetitivt SoS är ett SoS vars CS samtidigt både samarbetar och konkurrerar.</li>
+  </ul>
+  <p>
+    Framtidens SoS behöver ofta vara öppna och co-opetitiva. Om konkurrens mellan CS inte tillåts så
+    kommer nya aktörer att välja att konkurrera med SoS:et i stället för att bli en
+    del av det. Om en ny aktör utvecklar mycket bättre system eller bättre sätt att
+    hitta lösningar åt användarna måste den aktören ha möjlighet att ingå
+    i SoS:et. På detta sätt sporras aktörerna
+    till ständig förbättring – jämför med den hälsosamma sparringen i idrott.
+  </p>
+  <p>
+    Denna konkurrens betyder inte att ett SoS kan vara helt
+    marknadsstyrt – i vissa fall måste aktörer gå in och stödja SoS:et
+    så att de eftersökta fördelarna med det uppnås. Organisationer, styrning och samhälle är
+    en del av systemet: regler, avtal, affärsmodeller och offentliga aktörers mål påverkar vilka
+    konstellationer som bildas och vilka effekter som uppnås.
+  </p>
 
-<h2> Kontaktpersoner</h2>:
-<ul>
- <li>  Pontus Svenson pontus.svenson@ri.se </li>
- <li>  Charlotta Glantzberg charlotta.glantzberg@afry.com </li>
- <li>  Robert Nilsson robert.nilsson2@volvocars.com </li>
+  <h3>Vilka är de ingående systemen?</h3>
+  <p>
+    En viktig fråga när man studerar och designar SoS är vilka CS:en egentligen är.
+    I ett mobilitets-SoS kan man till exempel fråga sig om det är fordonen som utför transporterna
+    eller transportföretagen som äger dem som bör vara CS. För mobilitets-SoS är det
+    oftast fordonen som bör betraktas som CS, men detta kan variera beroende på
+    vilka aspekter av SoS:et som studeras. Förutom de system som utför själva uppgiften behöver ett
+    SoS ofta stödtjänster av olika slag, till exempel för planering, samordning och
+    betalning. Sådana stödtjänster kallas för mediatorer.
+  </p>
+
+  <h3>Tillämpningar</h3>
+  <p>
+    Mobilitet och transport är en viktig tillämpning, och där har bland annat FFI-projekten
+    <a href="#maus-orm">MAUS och ORM</a> studerat öppna och co-opetitiva mobilitets-SoS. Samma
+    begrepp används också inom andra områden, till exempel:
+  </p>
+  <ul>
+    <li>energi, till exempel positiva energidistrikt (PED),</li>
+    <li>krishantering och riskanalys, till exempel räddningsinsatser och samhällets hantering av kriser,</li>
+    <li>maritim säkerhet och övervakning,</li>
+    <li>gruvdrift, till exempel samordning av autonoma maskiner och fordon från olika tillverkare,</li>
+    <li>stadsplanering och samspelet mellan stad och landsbygd.</li>
+  </ul>
+  <p>Publikationer inom dessa områden finns under fliken <a href="#publications">Publications</a>.</p>
+</section>
+
+<!-- ===================== FLIK: MAUS/ORM ===================== -->
+<section class="flik" id="maus-orm" aria-labelledby="rubrik-maus-orm">
+  <h2 id="rubrik-maus-orm">MAUS och ORM – system av system för mobilitet</h2>
+
+  <p>
+    FFI-projektet <a href="https://www.vinnova.se/p/monster-for-arkitektur-och-affarsmodeller-for-urban-mobilitet-system-av-system-maus/">MAUS – Mönster för
+    arkitektur och affärsmodeller för urban mobilitet-system av system</a> och syskonprojektet <a href="https://www.vinnova.se/p/orm-det-offentligas-roll-i-mobilitets-sos/">ORM – det offentligas roll i mobilitets-SoS</a>
+    studerade system av system för mobilitet.
+  </p>
+
+  <p>
+    Projekten har resulterat i två offentliga rapporter och ett stort antal
+    vetenskapliga publikationer. Dessutom har två filmer tagits fram, en som
+    visar en visionär bild av hur system av system-lösningar för framtidens mobilitet
+    kan se ut och en som ger en introduktion till den handbok över mobilitets-system
+    av system som MAUS tagit fram.
+  </p>
+
+  <h3>Vad är ett system av system?</h3>
+  <p>
+    Ett system av system (SoS) är en uppsättning självständiga system (CS – Constituent Systems) som
+    interagerar för att skapa förmågor som inget av de ingående systemen kan åstadkomma
+    på egen hand. Ett CS kan samtidigt ingå i flera SoS. Självständigheten hos de
+    ingående systemen är en viktig och central ingrediens i ett SoS. En mer allmän beskrivning finns
+    under fliken <a href="#om-sos">Om system av system</a>.
+  </p>
+
+  <p>
+    En viktig fråga när man studerar och designar SoS är vilka CS:en egentligen är.
+    Är det fordonen som utför transporter eller transportföretagen som äger olika
+    transportmedel som bör vara CS i ett mobilitets-SoS? För mobilitets-SoS är det
+    oftast fordonen som bör betraktas som CS, men detta kan variera beroende på
+    vilka aspekter av SoS:et som studeras. Förutom fordonen kommer ett mobilitets-SoS
+    också att behöva ha stödtjänster av olika slag, som reseplanerare och
+    betalningsförmedlare. Sådana stödtjänster kallas för mediatorer.
+  </p>
+
+  <p>Följande typer av SoS var i fokus för MAUS och ORM:</p>
+  <ul>
+    <li>Ett öppet SoS är ett SoS till vilket nya aktörer kan ansluta sina CS, medan ett stängt SoS består av de CS som ingick vid start.</li>
+    <li>Ett co-opetitivt SoS är ett SoS vars CS samtidigt både samarbetar och konkurrerar.</li>
+  </ul>
+  <p>
+    Framtidens mobilitets-SoS behöver vara öppna och co-opetitiva för att möjliggöra
+    kombinerad mobilitet (MaaS) på riktigt. Om konkurrens mellan CS inte tillåts så
+    kommer nya aktörer att välja att konkurrera med SoS:et i stället för att bli en
+    del av det. Om en ny aktör utvecklar mycket bättre fordon eller bättre sätt att
+    hitta transportlösningar åt användarna måste den aktören ha möjlighet att ingå
+    i SoS:et och ta marknadsandelar från andra aktörer. På detta sätt sporras aktörerna
+    till ständig förbättring – jämför med den hälsosamma sparringen i idrott.
+  </p>
+  <p>
+    Denna konkurrens betyder inte att ett mobilitets-SoS kan vara helt
+    marknadsstyrt – i vissa fall måste aktörer gå in och stödja SoS:et
+    så att de eftersökta fördelarna med det uppnås. En offentlig aktör som vill uppnå
+    tillgänglig mobilitet för alla invånare kan till exempel behöva stödja SoS:et
+    med pengar så att tillräckligt många fordon avsätts för transporter i glesbygd.
+    SoS:et kan sedan använda dessa pengar för att säkerställa att rätt effekter uppnås.
+    Genom att stödja SoS:et i stället för en direktupphandlad transportlösning
+    tillhandahållen av ett utvalt företag kan fördelarna med konkurrens fortfarande uppnås.
+  </p>
+
+  <h3>Projektresultat</h3>
+
+  <p>Rapporter:</p>
+  <ul>
+    <li>Mot framtidens transportlösningar — med hjälp av system-av-system (<a href="https://www.dropbox.com/s/tgbauypgyfst0pc/MotFramtidensTransport_SoSv1.pdf?dl=0">version 1 av handboken</a>)</li>
+    <li>ORM – Det offentligas roll i mobilitets-SoS (<a href="https://www.dropbox.com/s/0bybith7z9d9u78/Orm_final.pdf?dl=0">slutrapport</a>)</li>
+  </ul>
+
+  <p>Videofilmer:</p>
+  <ul>
+    <li>System av system handbok – en introduktion till system av system för mobilitet (<a href="https://www.youtube.com/watch?v=gqX1n5BKBgo">introducerande genomgång om SoS</a>)</li>
+    <li>Visionsfilm av hur mobilitetslösningar baserade på system av system för en storstadsnära landsbygd kan se ut (<a href="https://www.youtube.com/watch?v=wP3QPBFRdj0">svensk film</a>, <a href="https://www.youtube.com/watch?v=e-DdHS5o6yk">engelsk film</a>)</li>
+  </ul>
+
+  <h3>Vetenskapliga publikationer publicerade under projekttiden</h3>
+  <ul>
+    <li><a href="https://doi.org/10.1109/SoSE50414.2020.9130539">Svenson, P., &amp; Axelsson, J. (2020). Situation Awareness and Decision Making for Constituent Systems.</a>
+      In SOSE 2020 - IEEE 15th International Conference of System of Systems Engineering, Proceedings (pp. 361–366).
+      Institute of Electrical and Electronics Engineers Inc.</li>
+    <li><a href="https://doi.org/10.1109/SOSE52739.2021.9497474">Svenson, P., &amp; Axelsson, J. (2021). Should i Stay or Should i Go? How Constituent Systems Decide to Join or
+      Leave Constellations in Collaborative SoS.</a> In 2021 16th International System of Systems Engineering Conference,
+      SoSE 2021 (pp. 179–184). Institute of Electrical and Electronics Engineers Inc.</li>
+    <li><a href="https://doi.org/10.1109/SOSE52739.2021.9497488">Svenson, P., Reichenberg, F., &amp; Axelsson, J. (2021). A design method for collaborative systems of systems
+      applied to Metropolitan Multi-Mode Transport System.</a> In 2021 16th International System of Systems Engineering
+      Conference, SoSE 2021 (pp. 13–18). Institute of Electrical and Electronics Engineers Inc.</li>
+    <li><a href="https://doi.org/10.1109/SOSE52739.2021.9497485">Svenson, P., Eriksson, K., &amp; Janhall, S. (2021). Resilience in systems of systems: Electrified transport systems.</a>
+      In 2021 16th International System of Systems Engineering Conference, SoSE 2021 (pp. 162–167).
+      Institute of Electrical and Electronics Engineers Inc.</li>
+    <li><a href="https://dl.acm.org/doi/abs/10.1109/SOSE55472.2022.9812681">J. Axelsson, "Systems-of-Systems Design Patterns: A Systematic Literature Review and Synthesis,"</a>
+      2022 17th Annual System of Systems Engineering Conference (SOSE), 2022, pp. 171-176</li>
+    <li><a href="https://dl.acm.org/doi/abs/10.1109/SOSE55472.2022.9812663">P. Svenson, T. Olsson and J. Axelsson, "Constituent Systems Quality Requirements Engineering in
+      Co-opetitive Systems of Systems,"</a> 2022 17th Annual System of Systems Engineering Conference (SOSE),
+      2022, pp. 347-352</li>
+    <li><a href="https://dl.acm.org/doi/abs/10.1109/SOSE55472.2022.9812675">P. Svenson and J. Axelsson, "Initiation and Formation of Constellations in Systems of Systems,"</a>
+      2022 17th Annual System of Systems Engineering Conference (SOSE), 2022, pp. 340-345</li>
+    <li><a href="https://dl.acm.org/doi/abs/10.1109/SOSE55472.2022.9812682">J. Axelsson and P. Svenson, "On the Concepts of Capability and Constituent System Independence in
+      Systems-of-Systems,"</a> 2022 17th Annual System of Systems Engineering Conference (SOSE), 2022, pp. 247-252</li>
+    <li><a href="https://doi.org/10.1002/iis2.12982">J. Axelsson, What Systems Engineers Should Know About Emergence.</a> INCOSE International
+      Symposium 2022</li>
+  </ul>
+
+  <h3>Vetenskapliga publikationer baserade på MAUS och ORM men publicerade efter projektens slut</h3>
+<!-- MAUS-ORM-EFTER START -->
+<ul class="publikationer efter-maus">
+    <li id="maus-svenson2026traffic" data-key="svenson2026traffic" data-dropbox-url="https://www.dropbox.com/scl/fo/9t8bcxzyg1kco896pzoxk/ABQq0JFX5OmX_AgDYuSgl2Y?rlkey=xatg633yidi394srlagsi1c0o&amp;preview=2026/svenson2026traffic.pdf">Pontus Svenson, Sara Janhäll och Terese Besker, <a href="https://doi.org/10.1109/ISSE70179.2026.11763045"><span class="titel">Traffic Orchestration as a System of Systems</span></a>. 2026 IEEE International Symposium on Systems Engineering (ISSE), s. 1–8. 2026. <a class="pdf-dropbox" href="https://doi.org/10.1109/ISSE70179.2026.11763045">DOI</a> <a class="pdf-dropbox" href="https://www.dropbox.com/scl/fo/9t8bcxzyg1kco896pzoxk/ABQq0JFX5OmX_AgDYuSgl2Y?rlkey=xatg633yidi394srlagsi1c0o&amp;preview=2026/svenson2026traffic.pdf">local copy</a></li>
+    <li id="maus-besker2026coopetition" data-key="besker2026coopetition" data-dropbox-url="https://www.dropbox.com/scl/fo/9t8bcxzyg1kco896pzoxk/ABQq0JFX5OmX_AgDYuSgl2Y?rlkey=xatg633yidi394srlagsi1c0o&amp;preview=2026/besker2026coopetition.pdf">Terese Besker, Sara Janhäll och Pontus Svenson, <a href="https://doi.org/10.1109/SoSE69681.2026.11622409"><span class="titel">Exploring Aspects of Co-Opetition in System of Systems</span></a>. Proceedings of the 21st Annual System of Systems Engineering Conference (SoSE 2026), s. 1–8. 2026. <a class="pdf-dropbox" href="https://doi.org/10.1109/SoSE69681.2026.11622409">DOI</a> <a class="pdf-dropbox" href="https://www.dropbox.com/scl/fo/9t8bcxzyg1kco896pzoxk/ABQq0JFX5OmX_AgDYuSgl2Y?rlkey=xatg633yidi394srlagsi1c0o&amp;preview=2026/besker2026coopetition.pdf">local copy</a></li>
+    <li id="maus-janhall2026urban" data-key="janhall2026urban" data-dropbox-url="https://www.dropbox.com/scl/fo/9t8bcxzyg1kco896pzoxk/ABQq0JFX5OmX_AgDYuSgl2Y?rlkey=xatg633yidi394srlagsi1c0o&amp;preview=2026/janhall2026urban.pdf">Sara Janhäll och Pontus Svenson, <a href="https://doi.org/10.1109/SoSE69681.2026.11622399"><span class="titel">Decisions on Urban Planning as a System of System</span></a>. Proceedings of the 21st Annual System of Systems Engineering Conference (SoSE 2026), s. 1–8. 2026. <a class="pdf-dropbox" href="https://doi.org/10.1109/SoSE69681.2026.11622399">DOI</a> <a class="pdf-dropbox" href="https://www.dropbox.com/scl/fo/9t8bcxzyg1kco896pzoxk/ABQq0JFX5OmX_AgDYuSgl2Y?rlkey=xatg633yidi394srlagsi1c0o&amp;preview=2026/janhall2026urban.pdf">local copy</a></li>
+    <li id="maus-pettersson2026mapping" data-key="pettersson2026mapping" data-dropbox-url="https://www.dropbox.com/scl/fo/9t8bcxzyg1kco896pzoxk/ABQq0JFX5OmX_AgDYuSgl2Y?rlkey=xatg633yidi394srlagsi1c0o&amp;preview=2026/pettersson2026mapping.pdf">Marjorie Nawila Pettersson, Jakob Axelsson, Anna Johansson och Pontus Svenson, <a href="https://doi.org/10.1109/ISSE70179.2026.11762758"><span class="titel">Risk Analysis Methods for Complex Systems and Systems of Systems: A Systematic Mapping Study</span></a>. 2026 IEEE International Symposium on Systems Engineering (ISSE), s. 1–8. 2026. <a class="pdf-dropbox" href="https://doi.org/10.1109/ISSE70179.2026.11762758">DOI</a> <a class="pdf-dropbox" href="https://www.dropbox.com/scl/fo/9t8bcxzyg1kco896pzoxk/ABQq0JFX5OmX_AgDYuSgl2Y?rlkey=xatg633yidi394srlagsi1c0o&amp;preview=2026/pettersson2026mapping.pdf">local copy</a></li>
+    <li id="maus-rylander2026multibrand" data-key="rylander2026multibrand" data-dropbox-url="https://www.dropbox.com/scl/fo/9t8bcxzyg1kco896pzoxk/ABQq0JFX5OmX_AgDYuSgl2Y?rlkey=xatg633yidi394srlagsi1c0o&amp;preview=2026/rylander2026multibrand.pdf">David Rylander, Jakob Axelsson och Pontus Svenson, <a href="https://doi.org/10.1109/ISSE70179.2026.11763017"><span class="titel">Multi-Brand Autonomous Haulage Coordination in Mining: A System-of-Systems Architecture for Interoperability</span></a>. 2026 IEEE International Symposium on Systems Engineering (ISSE), s. 1–8. 2026. <a class="pdf-dropbox" href="https://doi.org/10.1109/ISSE70179.2026.11763017">DOI</a> <a class="pdf-dropbox" href="https://www.dropbox.com/scl/fo/9t8bcxzyg1kco896pzoxk/ABQq0JFX5OmX_AgDYuSgl2Y?rlkey=xatg633yidi394srlagsi1c0o&amp;preview=2026/rylander2026multibrand.pdf">local copy</a></li>
+    <li id="maus-svenson2024mobility" data-key="svenson2024mobility" data-dropbox-url="">Pontus Svenson, Jakob Axelsson, Charlotta Glantzberg och Robert Nilsson, <a href="https://doi.org/10.1007/978-3-032-06763-0_41"><span class="titel">Designing Mobility Systems-of-Systems</span></a>. Proceedings of the Transport Research Arena (TRA) Conference 2024, Lecture Notes in Mobility, s. 282–287. 2026. <a class="pdf-dropbox" href="https://doi.org/10.1007/978-3-032-06763-0_41">DOI</a><!-- DROPBOX svenson2024mobility: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="maus-janhall2025ped" data-key="janhall2025ped" data-dropbox-url="https://www.dropbox.com/scl/fo/9t8bcxzyg1kco896pzoxk/ABQq0JFX5OmX_AgDYuSgl2Y?rlkey=xatg633yidi394srlagsi1c0o&amp;preview=2025/janhall2025ped.pdf">Sara Janhäll, Pontus Svenson och Birgitta Raaholt, <a href="https://doi.org/10.1109/SoSE66311.2025.11083867"><span class="titel">A Systems of Systems View of Positive Energy Districts (PEDs)</span></a>. Proceedings of the 20th Annual System of Systems Engineering Conference (SoSE 2025), s. 1–6. 2025. <a class="pdf-dropbox" href="https://doi.org/10.1109/SoSE66311.2025.11083867">DOI</a> <a class="pdf-dropbox" href="https://www.dropbox.com/scl/fo/9t8bcxzyg1kco896pzoxk/ABQq0JFX5OmX_AgDYuSgl2Y?rlkey=xatg633yidi394srlagsi1c0o&amp;preview=2025/janhall2025ped.pdf">local copy</a></li>
+    <li id="maus-pettersson2025stamp" data-key="pettersson2025stamp" data-dropbox-url="">Marjorie Nawila Pettersson, Jakob Axelsson, Anna Johansson och Pontus Svenson, <a href="https://doi.org/10.59297/c0n7rh46"><span class="titel">Strengths and Limitations of Existing STAMP Tools for Analyzing System of Systems Risks</span></a>. Proceedings of the 22nd International ISCRAM Conference. 2025. <a class="pdf-dropbox" href="https://doi.org/10.59297/c0n7rh46">DOI</a><!-- DROPBOX pettersson2025stamp: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="maus-anttila2024gender" data-key="anttila2024gender" data-dropbox-url="https://www.dropbox.com/scl/fo/9t8bcxzyg1kco896pzoxk/ABQq0JFX5OmX_AgDYuSgl2Y?rlkey=xatg633yidi394srlagsi1c0o&amp;preview=2024/anttila2024gender.pdf">Matilda Anttila, Terese Besker och Pontus Svenson, <a href="https://doi.org/10.1109/SOSE62659.2024.10620938"><span class="titel">Gender Aspects of Shared Mobility Services from a System of Systems Perspective</span></a>. Proceedings of the 19th Annual System of Systems Engineering Conference (SoSE 2024), s. 30–35. 2024. <a class="pdf-dropbox" href="https://doi.org/10.1109/SOSE62659.2024.10620938">DOI</a> <a class="pdf-dropbox" href="https://www.dropbox.com/scl/fo/9t8bcxzyg1kco896pzoxk/ABQq0JFX5OmX_AgDYuSgl2Y?rlkey=xatg633yidi394srlagsi1c0o&amp;preview=2024/anttila2024gender.pdf">local copy</a></li>
+    <li id="maus-pettersson2024governance" data-key="pettersson2024governance" data-dropbox-url="">Marjorie Nawila Pettersson, Jakob Axelsson, Anna Johansson och Pontus Svenson, <a href="https://doi.org/10.1109/SOSE62659.2024.10620940"><span class="titel">Systems of Systems Management and Governance from a Risk-Handling Perspective</span></a>. Proceedings of the 19th Annual System of Systems Engineering Conference (SoSE 2024), s. 18–23. 2024. <a class="pdf-dropbox" href="https://doi.org/10.1109/SOSE62659.2024.10620940">DOI</a><!-- DROPBOX pettersson2024governance: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="maus-pettersson2024covid" data-key="pettersson2024covid" data-dropbox-url="https://www.dropbox.com/scl/fo/9t8bcxzyg1kco896pzoxk/ABQq0JFX5OmX_AgDYuSgl2Y?rlkey=xatg633yidi394srlagsi1c0o&amp;preview=2024/pettersson2024covid.pdf">Marjorie Nawila Pettersson, Jakob Axelsson, Anna Johansson och Pontus Svenson, <a href="https://doi.org/10.1109/SysCon61195.2024.10553576"><span class="titel">Risk Analysis for System of Systems Management: The Swedish Covid-19 Management Case</span></a>. 2024 IEEE International Systems Conference (SysCon), s. 1–8. 2024. <a class="pdf-dropbox" href="https://doi.org/10.1109/SysCon61195.2024.10553576">DOI</a> <a class="pdf-dropbox" href="https://www.dropbox.com/scl/fo/9t8bcxzyg1kco896pzoxk/ABQq0JFX5OmX_AgDYuSgl2Y?rlkey=xatg633yidi394srlagsi1c0o&amp;preview=2024/pettersson2024covid.pdf">local copy</a></li>
+    <li id="maus-soderberg2024resiliens" data-key="soderberg2024resiliens" data-dropbox-url="">Kristina Söderberg och Pontus Svenson, <a href="https://urn.kb.se/resolve?urn=urn:nbn:se:ri:diva-76272"><span class="titel">Digital resiliens inom transportsektorn: En rapport om sektorns digitala systems resiliens och deras roll i och för samhället</span></a>. RISE Research Institutes of Sweden, RISE Rapport 2024:89. 2024. <span class="tagg rapport">Rapport</span><!-- DROPBOX soderberg2024resiliens: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
+    <li id="maus-pettersson2023wildfire" data-key="pettersson2023wildfire" data-dropbox-url="">Marjorie Nawila Pettersson, Jakob Axelsson, Pontus Svenson och Anna Johansson, <a href="https://urn.kb.se/resolve?urn=urn:nbn:se:ri:diva-68052"><span class="titel">Towards a Risk Analysis Method for Systems of Systems: A Case Study on Wildfire Rescue Operations</span></a>. Proceedings of the 20th International ISCRAM Conference, s. 530–545. 2023.<!-- DROPBOX pettersson2023wildfire: lägg dropbox_url i verktyg/publikationsdata.csv och kör bygg_webb.py --></li>
 </ul>
+<!-- MAUS-ORM-EFTER SLUT -->
+</section>
+
+<!-- ===================== FLIK: KONTAKT ===================== -->
+<section class="flik" id="kontakt" lang="en" aria-labelledby="rubrik-kontakt">
+  <span id="contact" class="alias" aria-hidden="true"></span>
+  <h2 id="rubrik-kontakt">Contact</h2>
+  <p>Pontus Svenson, RISE, <a href="mailto:pontus.svenson@ri.se">pontus.svenson@ri.se</a></p>
+</section>
+
+</main>
+
+<footer class="botten">
+  <p>Pontus Svenson, RISE</p>
+</footer>
+
+<script>
+(function () {
+  var flikar = ['publikationer', 'om-sos', 'maus-orm', 'kontakt'];
+  var alias = {'publications': 'publikationer', 'contact': 'kontakt'};
+  var hashNamn = {'publikationer': 'publications', 'kontakt': 'contact', 'om-sos': 'om-sos', 'maus-orm': 'maus-orm'};
+  var lank = {};
+  flikar.forEach(function (id) { lank[id] = document.getElementById('flik-' + id); });
+  var lista = document.querySelector('nav.flikar ul');
+  lista.setAttribute('role', 'tablist');
+  flikar.forEach(function (id) {
+    var a = lank[id], s = document.getElementById(id);
+    a.parentNode.setAttribute('role', 'presentation');
+    a.setAttribute('role', 'tab');
+    a.setAttribute('aria-controls', id);
+    s.setAttribute('role', 'tabpanel');
+    s.setAttribute('aria-labelledby', 'flik-' + id);
+    s.setAttribute('tabindex', '0');
+  });
+
+  function valdFlik() {
+    var h = (location.hash || '').replace(/^#/, '');
+    if (alias[h]) h = alias[h];
+    if (flikar.indexOf(h) >= 0) return h;
+    // Djuplänk till ett år, t.ex. #ar-2024, hör till publikationsfliken
+    if (/^ar-\d{4}$/.test(h) || h === 'ar-utan-ar') return 'publikationer';
+    return 'publikationer';
+  }
+
+  function visa(aktiv, flyttaFokus) {
+    flikar.forEach(function (id) {
+      var pa = id === aktiv;
+      document.getElementById(id).hidden = !pa;
+      lank[id].setAttribute('aria-selected', pa ? 'true' : 'false');
+      lank[id].setAttribute('tabindex', pa ? '0' : '-1');
+    });
+    if (flyttaFokus) document.getElementById(aktiv).focus();
+  }
+
+  document.documentElement.classList.add('js');
+  visa(valdFlik(), false);
+
+  window.addEventListener('hashchange', function () {
+    var h = (location.hash || '').replace(/^#/, '');
+    visa(valdFlik(), false);
+    var mal = document.getElementById(h);
+    if (mal && /^ar-/.test(h)) mal.scrollIntoView();
+  });
+
+  // Länkar inne på sidan till en flik (t.ex. "#om-sos")
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a) return;
+    var id = a.getAttribute('href').slice(1);
+    if (alias[id]) id = alias[id];
+    if (flikar.indexOf(id) >= 0) {
+      if (location.hash === '#' + id) visa(id, false);
+      window.scrollTo(0, 0);
+    }
+  });
+
+  // Tangentbord: vänster/höger/Home/End mellan flikarna
+  lista.addEventListener('keydown', function (e) {
+    var i = flikar.findIndex(function (id) { return lank[id].getAttribute('aria-selected') === 'true'; });
+    var n = null;
+    if (e.key === 'ArrowRight') n = (i + 1) % flikar.length;
+    else if (e.key === 'ArrowLeft') n = (i - 1 + flikar.length) % flikar.length;
+    else if (e.key === 'Home') n = 0;
+    else if (e.key === 'End') n = flikar.length - 1;
+    if (n === null) return;
+    e.preventDefault();
+    location.hash = hashNamn[flikar[n]];
+    lank[flikar[n]].focus();
+  });
+})();
+</script>
 
 </body>
 </html>
+
